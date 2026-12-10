@@ -667,24 +667,12 @@
  <div class="field"><label>Imię i nazwisko</label><input type="text" id="eName" class="input" required /></div>
  <div class="field"><label>Stanowisko</label><input type="text" id="eRole" class="input" placeholder="np. Specjalista ds. celnych" /></div>
  </div>
- <div class="row-2">
- <div class="field">
- <label>Obszar krytyczny (do kolizji urlopów)</label>
- <select id="eArea" class="input">
- <option value="Zarządzanie SCM">Zarządzanie SCM</option>
- <option value="Cło i Eksport">Cło i Eksport</option>
- <option value="Opakowania wielokrotnego użytku">Opakowania wielokrotnego użytku</option>
- <option value="Magazyn i Wysyłki">Magazyn i Wysyłki</option>
- <option value="Planowanie / Zakupy">Planowanie / Zakupy</option>
- </select>
- </div>
  <div class="field">
  <label>Lokalizacja</label>
  <select id="eLoc" class="input">
  <option value="PL">Polska (PL)</option>
  <option value="DE">Niemcy (DE)</option>
  </select>
- </div>
  </div>
  <div class="row-2">
  <div class="field"><label>Wymiar urlopu (dni/rok)</label><input type="number" id="eAnnual" class="input num" value="26" min="0" max="40" /></div>
@@ -3687,7 +3675,7 @@ function renderTasksAccount() {
  <div class="list-row clickable" onclick="openEmpModal('${e.id}')">
  <div>
  <div style="font-weight:800;font-size:13.5px;">${esc(e.name)} <span class="badge b-accent">${esc(e.loc)}</span></div>
- <div class="card-sub">${esc(e.role)} · Obszar krytyczny: <strong>${esc(e.area)}</strong></div>
+ <div class="card-sub">${esc(e.role)}</div>
  </div>
  <div style="text-align:right;">
  <div class="num" style="font-weight:800;font-size:12.5px;">Urlop: ${e.annual + e.carry} dni</div>
@@ -4433,7 +4421,6 @@ function renderExecModule() {
  <td class="skill-sticky clickable" onclick="openEmpModal('${e.id}')" title="Kliknij, aby edytować dane i stanowisko">
  <strong>${esc(e.name)}</strong>
  <div class="card-sub" style="font-weight:700;color:var(--text);opacity:0.85;">${esc(e.role)}</div>
- <div class="card-sub">${esc(e.area)}</div>
  </td>
  ${SKILL_PROCESSES.map(proc => {
  const lvl = (state.skills[e.id] && state.skills[e.id][proc] !== undefined) ? state.skills[e.id][proc] : 0;
@@ -4654,7 +4641,6 @@ function openEmpModal(id = '') {
  document.getElementById('btnDelEmp').style.display = state.employees.length > 1 ? 'inline-flex' : 'none';
  document.getElementById('eName').value = e.name;
  document.getElementById('eRole').value = e.role || '';
- document.getElementById('eArea').value = e.area;
  document.getElementById('eLoc').value = e.loc || 'PL';
  document.getElementById('eAnnual').value = e.annual;
  document.getElementById('eCarry').value = e.carry;
@@ -4663,7 +4649,6 @@ function openEmpModal(id = '') {
  document.getElementById('btnDelEmp').style.display = 'none';
  document.getElementById('eName').value = '';
  document.getElementById('eRole').value = '';
- document.getElementById('eArea').value = 'Opakowania wielokrotnego użytku';
  document.getElementById('eLoc').value = 'PL';
  document.getElementById('eAnnual').value = 26;
  document.getElementById('eCarry').value = 0;
@@ -4673,11 +4658,12 @@ function openEmpModal(id = '') {
 function saveEmployee(e) {
  e.preventDefault();
  const id = document.getElementById('eId').value;
+ const existingEmp = id ? state.employees.find(x => x.id === id) : null;
  const payload = {
  id: id || uid('emp'),
  name: document.getElementById('eName').value.trim(),
  role: document.getElementById('eRole').value.trim(),
- area: document.getElementById('eArea').value,
+ area: existingEmp ? (existingEmp.area || '') : '',
  loc: document.getElementById('eLoc').value,
  annual: Number(document.getElementById('eAnnual').value) || 26,
  carry: Number(document.getElementById('eCarry').value) || 0
