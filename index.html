@@ -187,7 +187,7 @@
  color: #fff; box-shadow: 0 4px 12px var(--accent-soft);
  }
  @media (max-width: 820px) {
- .module-switch { order: 3; width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); }
+ .module-switch { order: 3; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); }
  .mod-btn { text-align: center; padding: 8px 4px; font-size: 11.5px; }
  }
 
@@ -458,49 +458,49 @@
  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
  
-  /* MULTI-SELECT DROPDOWNS & FILTER GRIDS */
-  .filter-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-  @media (max-width: 820px) { .filter-grid-4 { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 480px) { .filter-grid-4 { grid-template-columns: 1fr; } }
+/* MULTI-SELECT DROPDOWNS & FILTER GRIDS */
+ .filter-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+ @media (max-width: 820px) { .filter-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+ @media (max-width: 480px) { .filter-grid-4 { grid-template-columns: 1fr; } }
 
-  .inv-filter-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 12px; }
-  @media (max-width: 960px) { .inv-filter-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 560px) { .inv-filter-grid { grid-template-columns: repeat(2, 1fr); } }
+ .inv-filter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
+ @media (max-width: 960px) { .inv-filter-grid { grid-template-columns: repeat(3, 1fr); } }
+ @media (max-width: 560px) { .inv-filter-grid { grid-template-columns: repeat(2, 1fr); } }
 
-  .ms-wrap { position: relative; }
-  .ms-btn {
-    width: 100%; padding: 9px 12px; border-radius: 12px;
-    border: 1px solid var(--border); background: var(--glass-input);
-    color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    cursor: pointer; text-align: left;
-  }
-  .ms-btn.has-val { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  .ms-btn span.ms-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ms-menu {
-    position: absolute; top: calc(100% + 5px); left: 0; right: 0; min-width: 240px; z-index: 65;
-    background: var(--glass-strong); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-    border: 1px solid var(--border); border-radius: 15px; padding: 9px;
-    box-shadow: 0 18px 42px rgba(0,0,0,0.28);
-  }
-  .ms-search {
-    width: 100%; padding: 7px 10px; border-radius: 9px; margin-bottom: 7px;
-    border: 1px solid var(--border); background: var(--glass-input);
-    color: var(--text); font-family: inherit; font-size: 12.5px; outline: none;
-  }
-  .ms-search:focus { border-color: var(--accent); }
-  .ms-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
-  .ms-item {
-    display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px;
-    font-size: 12.5px; cursor: pointer; user-select: none;
-  }
-  .ms-item:hover { background: var(--accent-soft); }
-  .ms-item input { accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
-  .ms-item-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ms-actions {
-    display: flex; justify-content: space-between; gap: 6px;
-    margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--border);
-  }
+ .ms-wrap { position: relative; }
+ .ms-btn {
+ width: 100%; padding: 9px 12px; border-radius: 12px;
+ border: 1px solid var(--border); background: var(--glass-input);
+ color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700;
+ display: flex; align-items: center; justify-content: space-between; gap: 6px;
+ cursor: pointer; text-align: left;
+ }
+ .ms-btn.has-val { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+ .ms-btn span.ms-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .ms-menu {
+ position: absolute; top: calc(100% + 5px); left: 0; right: 0; min-width: 240px; z-index: 65;
+ background: var(--glass-strong); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+ border: 1px solid var(--border); border-radius: 15px; padding: 9px;
+ box-shadow: 0 18px 42px rgba(0,0,0,0.28);
+ }
+ .ms-search {
+ width: 100%; padding: 7px 10px; border-radius: 9px; margin-bottom: 7px;
+ border: 1px solid var(--border); background: var(--glass-input);
+ color: var(--text); font-family: inherit; font-size: 12.5px; outline: none;
+ }
+ .ms-search:focus { border-color: var(--accent); }
+ .ms-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+ .ms-item {
+ display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px;
+ font-size: 12.5px; cursor: pointer; user-select: none;
+ }
+ .ms-item:hover { background: var(--accent-soft); }
+ .ms-item input { accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
+ .ms-item-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .ms-actions {
+ display: flex; justify-content: space-between; gap: 6px;
+ margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--border);
+ }
 
  @media print {
  .topbar, .bottom-nav, .fab, .no-print { display: none !important; }
@@ -528,7 +528,6 @@
 
  <div class="module-switch" role="tablist">
  <button class="mod-btn active" data-mod="tasks" onclick="setModule('tasks')">Zadania</button>
- <button class="mod-btn" data-mod="leaves" onclick="setModule('leaves')">Urlopy</button>
  <button class="mod-btn" data-mod="budget" onclick="setModule('budget')">Budżet</button>
  <button class="mod-btn" data-mod="fleet" onclick="setModule('fleet')">Flota</button>
  <button class="mod-btn" data-mod="exec" onclick="setModule('exec')">Zarządzanie</button>
@@ -738,54 +737,6 @@
  <button type="button" id="btnDelEmp" class="btn btn-danger" style="display:none;" onclick="deleteCurrentEmp()">Usuń</button>
  <button type="button" class="btn btn-soft" onclick="closeModal('modalEmp')">Anuluj</button>
  <button type="submit" class="btn btn-primary" style="flex:1;">Zapisz</button>
- </div>
- </form>
- </div>
-</div>
-
-<!-- MODAL: URLOP / NIEOBECNOŚĆ -->
-<div class="modal-bg" id="modalLeave" onclick="bgClose(event,'modalLeave')">
- <div class="modal" style="max-width:480px;">
- <div class="modal-head">
- <div class="modal-title" id="leaveModalTitle">Nowy wpis w planie urlopów</div>
- <button class="close-x" onclick="closeModal('modalLeave')">&times;</button>
- </div>
- <form onsubmit="saveLeave(event)">
- <input type="hidden" id="lId" />
- <div class="row-2">
- <div class="field"><label>Pracownik</label><select id="lEmp" class="input" required></select></div>
- <div class="field">
- <label>Rodzaj nieobecności</label>
- <select id="lType" class="input">
- <option value="UW">Urlop wypoczynkowy (UW)</option>
- <option value="UZ">Urlop na żądanie (UŻ)</option>
- <option value="L4">Zwolnienie lekarskie (L4)</option>
- <option value="DEL">Delegacja służbowa (DEL)</option>
- <option value="SZK">Szkolenie (SZK)</option>
- <option value="HO">Praca zdalna (HO)</option>
- <option value="ON">Odbiór nadgodzin (ON)</option>
- </select>
- </div>
- </div>
- <div class="row-2">
- <div class="field"><label>Od dnia</label><input type="date" id="lFrom" class="input" required /></div>
- <div class="field"><label>Do dnia</label><input type="date" id="lTo" class="input" required /></div>
- </div>
- <div class="row-2">
- <div class="field"><label>Zastępca (obowiązkowo)</label><select id="lDeputy" class="input" required></select></div>
- <div class="field">
- <label>Status wniosku</label>
- <select id="lStatus" class="input">
- <option value="approved">Zatwierdzony</option>
- <option value="planned">Zaplanowany</option>
- </select>
- </div>
- </div>
- <div class="field"><label>Notatka (opcjonalnie)</label><input type="text" id="lNote" class="input" placeholder="np. Kontakt w pilnych sprawach" /></div>
- <div class="modal-actions">
- <button type="button" id="btnDelLeave" class="btn btn-danger" style="display:none;" onclick="deleteCurrentLeave()">Usuń</button>
- <button type="button" class="btn btn-soft" onclick="closeModal('modalLeave')">Anuluj</button>
- <button type="submit" class="btn btn-primary" style="flex:1;">Zapisz w planie</button>
  </div>
  </form>
  </div>
@@ -1075,16 +1026,6 @@ const THEMES = {
  { id: 'oled-cognac', name: 'Ciemny Koniak', swatch: 'linear-gradient(135deg,#000,#e59a54)' },
  { id: 'oled-graphite', name: 'Ciemny Grafit', swatch: 'linear-gradient(135deg,#000,#94a3b8)' }
  ]
-};
-
-const LEAVE_TYPES = {
- UW: { label: 'Urlop wypoczynkowy', short: 'UW', cls: 'lv-UW', countsPool: true },
- UZ: { label: 'Urlop na żądanie', short: 'UŻ', cls: 'lv-UZ', countsPool: true },
- L4: { label: 'Zwolnienie lekarskie', short: 'L4', cls: 'lv-L4', countsPool: false },
- DEL: { label: 'Delegacja służbowa', short: 'DEL', cls: 'lv-DEL', countsPool: false },
- SZK: { label: 'Szkolenie', short: 'SZK', cls: 'lv-SZK', countsPool: false },
- HO: { label: 'Praca zdalna', short: 'HO', cls: 'lv-HO', countsPool: false },
- ON: { label: 'Odbiór nadgodzin', short: 'ON', cls: 'lv-ON', countsPool: false }
 };
 
 const STATUS_META = {
@@ -3035,12 +2976,6 @@ function defaultState() {
  }
 ],
 
- leaves: [
- { id: 'lv_1', empId: 'emp_2', type: 'UW', from: `${curY}-${curM}-14`, to: `${curY}-${curM}-18`, deputyId: 'emp_4', status: 'approved', note: 'Urlop zimowy' },
- { id: 'lv_2', empId: 'emp_4', type: 'UW', from: `${curY}-${curM}-16`, to: `${curY}-${curM}-18`, deputyId: 'emp_2', status: 'planned', note: 'Kolizja testowa w obszarze KLT' },
- { id: 'lv_3', empId: 'emp_1', type: 'DEL', from: `${curY}-${curM}-09`, to: `${curY}-${curM}-10`, deputyId: 'emp_3', status: 'approved', note: 'Wizyta w centrali Telgte / Münster' },
- { id: 'lv_4', empId: 'emp_3', type: 'SZK', from: `${curY}-${curM}-22`, to: `${curY}-${curM}-23`, deputyId: 'emp_5', status: 'approved', note: 'Szkolenie SAP GTS' }
- ],
 
  mpks: [
  { id: 'mpk_1', code: 'MPK 4100', name: 'Dział Logistyki (Operacje)', monthlyLimit: 45000 },
@@ -3177,13 +3112,6 @@ const MODULE_NAV = {
  { id: 'projects', label: 'Projekty', ico: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/>' },
  { id: 'account', label: 'Zespół / Konto', ico: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>' }
  ],
- leaves: [
- { id: 'day', label: 'Dzień', ico: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>' },
- { id: 'week', label: 'Tydzień', ico: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h8"/>' },
- { id: 'month', label: 'Miesiąc', ico: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M9 10v12M15 10v12"/>' },
- { id: 'quarter', label: 'Kwartał', ico: '<path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/>' },
- { id: 'year', label: 'Rok / Pula', ico: '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20v-4"/>' }
- ],
  budget: [
  { id: 'dash', label: 'Pulpit', ico: '<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>' },
  { id: 'charts', label: 'Wykresy', ico: '<path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>' },
@@ -3222,8 +3150,7 @@ function handleFab() {
  if (st === 'projects') openProjectModal();
  else if (st === 'account') openEmpModal();
  else openTaskModal();
- } else if (m === 'leaves') openLeaveModal();
- else if (m === 'budget') {
+ } else if (m === 'budget') {
  if (st === 'mpk') openMpkModal();
  else openExpenseModal();
  } else if (m === 'fleet') {
@@ -3350,7 +3277,6 @@ function renderTasksStart() {
  const urgent = all.filter(t => t.status !== 'done').sort((a,b) => taskFaelligkeit(a) - taskFaelligkeit(b)).slice(0, 5);
 
  const budStats = getBudgetSummary();
- const conflicts = detectLeaveConflicts();
 
  return `
  <div class="card">
@@ -3367,8 +3293,6 @@ function renderTasksStart() {
  <div class="kpi-box"><small>Przeterminowane</small><strong class="num ${overdue.length?'text-danger':'text-ok'}">${overdue.length}</strong></div>
  </div>
  </div>
-
- ${conflicts.length ? `<div class="alert-banner" style="margin-top:14px;">Uwaga - wykryto ${conflicts.length} kolizje urlopowe w obszarach krytycznych! <button class="btn btn-soft btn-sm" style="margin-left:8px;" onclick="setModule('leaves')">Sprawdź w Urlopach</button></div>` : ''}
 
  <div class="grid-2" style="margin-top:14px;">
  <div class="card">
@@ -3459,53 +3383,53 @@ function renderTaskMultiFiltersHTML() {
  const dtLbl = f.planEnds.length ? `Plan Ende (${f.planEnds.length})` : 'Plan (Ende): Wszystkie';
 
  return `<div class="filter-grid-4">
-  <div class="ms-wrap">
-   <button type="button" class="ms-btn ${f.statuses.length?'has-val':''}" onclick="toggleMultiMenu('status', event)"><span class="ms-lbl">${stLbl}</span><span>▾</span></button>
-   ${uiMultiOpen==='status' ? `<div class="ms-menu" onclick="event.stopPropagation()">
-    <div class="ms-list">
-     ${statusOpts.map(o => `<label class="ms-item"><input type="checkbox" ${f.statuses.includes(o.val)?'checked':''} onchange="toggleMultiVal('statuses','${o.val}',event)" /><span class="ms-item-txt">${esc(o.lbl)}</span><span class="card-sub num">(${o.cnt})</span></label>`).join('')}
-    </div>
-    <div class="ms-actions"><button type="button" class="btn btn-soft btn-sm" onclick="clearMultiField('statuses',event)">Wyczyść</button><button type="button" class="btn btn-primary btn-sm" onclick="toggleMultiMenu('status',event)">Gotowe</button></div>
-   </div>` : ''}
-  </div>
+ <div class="ms-wrap">
+ <button type="button" class="ms-btn ${f.statuses.length?'has-val':''}" onclick="toggleMultiMenu('status', event)"><span class="ms-lbl">${stLbl}</span><span>▾</span></button>
+ ${uiMultiOpen==='status' ? `<div class="ms-menu" onclick="event.stopPropagation()">
+ <div class="ms-list">
+ ${statusOpts.map(o => `<label class="ms-item"><input type="checkbox" ${f.statuses.includes(o.val)?'checked':''} onchange="toggleMultiVal('statuses','${o.val}',event)" /><span class="ms-item-txt">${esc(o.lbl)}</span><span class="card-sub num">(${o.cnt})</span></label>`).join('')}
+ </div>
+ <div class="ms-actions"><button type="button" class="btn btn-soft btn-sm" onclick="clearMultiField('statuses',event)">Wyczyść</button><button type="button" class="btn btn-primary btn-sm" onclick="toggleMultiMenu('status',event)">Gotowe</button></div>
+ </div>` : ''}
+ </div>
 
-  <div class="ms-wrap">
-   <button type="button" class="ms-btn ${f.projects.length?'has-val':''}" onclick="toggleMultiMenu('project', event)"><span class="ms-lbl">${prLbl}</span><span>▾</span></button>
-   ${uiMultiOpen==='project' ? `<div class="ms-menu" onclick="event.stopPropagation()">
-    <div class="ms-list">
-     ${projOpts.map(o => `<label class="ms-item"><input type="checkbox" ${f.projects.includes(o.val)?'checked':''} onchange="toggleMultiVal('projects','${o.val}',event)" /><span class="ms-item-txt">${esc(o.lbl)}</span><span class="card-sub num">(${o.cnt})</span></label>`).join('')}
-    </div>
-    <div class="ms-actions"><button type="button" class="btn btn-soft btn-sm" onclick="clearMultiField('projects',event)">Wyczyść</button><button type="button" class="btn btn-primary btn-sm" onclick="toggleMultiMenu('project',event)">Gotowe</button></div>
-   </div>` : ''}
-  </div>
+ <div class="ms-wrap">
+ <button type="button" class="ms-btn ${f.projects.length?'has-val':''}" onclick="toggleMultiMenu('project', event)"><span class="ms-lbl">${prLbl}</span><span>▾</span></button>
+ ${uiMultiOpen==='project' ? `<div class="ms-menu" onclick="event.stopPropagation()">
+ <div class="ms-list">
+ ${projOpts.map(o => `<label class="ms-item"><input type="checkbox" ${f.projects.includes(o.val)?'checked':''} onchange="toggleMultiVal('projects','${o.val}',event)" /><span class="ms-item-txt">${esc(o.lbl)}</span><span class="card-sub num">(${o.cnt})</span></label>`).join('')}
+ </div>
+ <div class="ms-actions"><button type="button" class="btn btn-soft btn-sm" onclick="clearMultiField('projects',event)">Wyczyść</button><button type="button" class="btn btn-primary btn-sm" onclick="toggleMultiMenu('project',event)">Gotowe</button></div>
+ </div>` : ''}
+ </div>
 
-  <div class="ms-wrap">
-   <button type="button" class="ms-btn ${f.owners.length?'has-val':''}" onclick="toggleMultiMenu('owner', event)"><span class="ms-lbl">${owLbl}</span><span>▾</span></button>
-   ${uiMultiOpen==='owner' ? `<div class="ms-menu" onclick="event.stopPropagation()">
-    <input type="text" class="ms-search" id="msSearch_owner" placeholder="Szukaj np. Piotr Karaś..." value="${esc(uiMultiSearch.owner||'')}" oninput="setMultiSearch('owner', this.value)" />
-    <div class="ms-list">
-     ${visOwners.length ? visOwners.map(o => `<label class="ms-item"><input type="checkbox" ${f.owners.includes(o)?'checked':''} onchange="toggleMultiVal('owners',${JSON.stringify(o).replace(/"/g,'&quot;')},event)" /><span class="ms-item-txt" title="${esc(o)}">${esc(o)}</span><span class="card-sub num">(${ownerCounts[o]})</span></label>`).join('') : '<div class="card-sub" style="padding:8px;text-align:center;">Brak wyników</div>'}
-    </div>
-    <div class="ms-actions">
-     <button type="button" class="btn btn-soft btn-sm" onclick="selectVisibleMulti('owners','owner',event)">Zaznacz widoczne</button>
-     <button type="button" class="btn btn-soft btn-sm" onclick="clearMultiField('owners',event)">Wyczyść</button>
-    </div>
-   </div>` : ''}
-  </div>
+ <div class="ms-wrap">
+ <button type="button" class="ms-btn ${f.owners.length?'has-val':''}" onclick="toggleMultiMenu('owner', event)"><span class="ms-lbl">${owLbl}</span><span>▾</span></button>
+ ${uiMultiOpen==='owner' ? `<div class="ms-menu" onclick="event.stopPropagation()">
+ <input type="text" class="ms-search" id="msSearch_owner" placeholder="Szukaj np. Piotr Karaś..." value="${esc(uiMultiSearch.owner||'')}" oninput="setMultiSearch('owner', this.value)" />
+ <div class="ms-list">
+ ${visOwners.length ? visOwners.map(o => `<label class="ms-item"><input type="checkbox" ${f.owners.includes(o)?'checked':''} onchange="toggleMultiVal('owners',${JSON.stringify(o).replace(/"/g,'&quot;')},event)" /><span class="ms-item-txt" title="${esc(o)}">${esc(o)}</span><span class="card-sub num">(${ownerCounts[o]})</span></label>`).join('') : '<div class="card-sub" style="padding:8px;text-align:center;">Brak wyników</div>'}
+ </div>
+ <div class="ms-actions">
+ <button type="button" class="btn btn-soft btn-sm" onclick="selectVisibleMulti('owners','owner',event)">Zaznacz widoczne</button>
+ <button type="button" class="btn btn-soft btn-sm" onclick="clearMultiField('owners',event)">Wyczyść</button>
+ </div>
+ </div>` : ''}
+ </div>
 
-  <div class="ms-wrap">
-   <button type="button" class="ms-btn ${f.planEnds.length?'has-val':''}" onclick="toggleMultiMenu('planEnd', event)"><span class="ms-lbl">${dtLbl}</span><span>▾</span></button>
-   ${uiMultiOpen==='planEnd' ? `<div class="ms-menu" onclick="event.stopPropagation()">
-    <input type="text" class="ms-search" id="msSearch_planEnd" placeholder="Szukaj daty np. 03.2026..." value="${esc(uiMultiSearch.planEnd||'')}" oninput="setMultiSearch('planEnd', this.value)" />
-    <div class="ms-list">
-     ${visDates.length ? visDates.map(d => `<label class="ms-item"><input type="checkbox" ${f.planEnds.includes(d)?'checked':''} onchange="toggleMultiVal('planEnds','${d}',event)" /><span class="ms-item-txt num">${fmtDate(d)}</span><span class="card-sub num">(${dateCounts[d]})</span></label>`).join('') : '<div class="card-sub" style="padding:8px;text-align:center;">Brak dat</div>'}
-    </div>
-    <div class="ms-actions">
-     <button type="button" class="btn btn-soft btn-sm" onclick="selectVisibleMulti('planEnds','planEnd',event)">Zaznacz widoczne</button>
-     <button type="button" class="btn btn-soft btn-sm" onclick="clearMultiField('planEnds',event)">Wyczyść</button>
-    </div>
-   </div>` : ''}
-  </div>
+ <div class="ms-wrap">
+ <button type="button" class="ms-btn ${f.planEnds.length?'has-val':''}" onclick="toggleMultiMenu('planEnd', event)"><span class="ms-lbl">${dtLbl}</span><span>▾</span></button>
+ ${uiMultiOpen==='planEnd' ? `<div class="ms-menu" onclick="event.stopPropagation()">
+ <input type="text" class="ms-search" id="msSearch_planEnd" placeholder="Szukaj daty np. 03.2026..." value="${esc(uiMultiSearch.planEnd||'')}" oninput="setMultiSearch('planEnd', this.value)" />
+ <div class="ms-list">
+ ${visDates.length ? visDates.map(d => `<label class="ms-item"><input type="checkbox" ${f.planEnds.includes(d)?'checked':''} onchange="toggleMultiVal('planEnds','${d}',event)" /><span class="ms-item-txt num">${fmtDate(d)}</span><span class="card-sub num">(${dateCounts[d]})</span></label>`).join('') : '<div class="card-sub" style="padding:8px;text-align:center;">Brak dat</div>'}
+ </div>
+ <div class="ms-actions">
+ <button type="button" class="btn btn-soft btn-sm" onclick="selectVisibleMulti('planEnds','planEnd',event)">Zaznacz widoczne</button>
+ <button type="button" class="btn btn-soft btn-sm" onclick="clearMultiField('planEnds',event)">Wyczyść</button>
+ </div>
+ </div>` : ''}
+ </div>
  </div>`;
 }
 
@@ -3717,7 +3641,7 @@ function renderTasksAccount() {
  <div class="card-head">
  <div>
  <div class="card-title">Zespół Działu Logistyki i Polityki Celnej</div>
- <div class="card-sub">Pracownicy przypisani do Planu Urlopów, Aktionsplanu oraz Matrycy Kompetencji</div>
+ <div class="card-sub">Pracownicy przypisani do Aktionsplanu oraz Matrycy Kompetencji</div>
  </div>
  <button class="btn btn-primary btn-sm" onclick="openEmpModal()">+ Dodaj pracownika</button>
  </div>
@@ -3745,260 +3669,6 @@ function renderTasksAccount() {
  <button class="btn btn-danger btn-sm" onclick="resetDemoData()">Przywróć dane przykładowe</button>
  </div>
  </div>`;
-}
-
-/* =========================================================
- MODULE II: PLAN URLOPÓW I ZARZĄDZANIE PERSONELEM
- ========================================================= */
-function detectLeaveConflicts(filterFrom = '', filterTo = '') {
- const conflicts = [];
- const empsById = Object.fromEntries(state.employees.map(e => [e.id, e]));
- const leaves = state.leaves;
- for (let i = 0; i < leaves.length; i++) {
- for (let j = i + 1; j < leaves.length; j++) {
- const a = leaves[i], b = leaves[j];
- if (a.empId === b.empId) continue;
- const ea = empsById[a.empId], eb = empsById[b.empId];
- if (!ea || !eb || ea.area !== eb.area) continue;
- if (a.type === 'HO' || b.type === 'HO') continue;
- const start = a.from > b.from ? a.from : b.from;
- const end = a.to < b.to ? a.to : b.to;
- if (start <= end) {
- if (filterFrom && end < filterFrom) continue;
- if (filterTo && start > filterTo) continue;
- conflicts.push({ area: ea.area, empA: ea.name, empB: eb.name, from: start, to: end });
- }
- }
- }
- return conflicts;
-}
-
-function getLeaveForEmpOnDate(empId, iso) {
- return state.leaves.find(l => l.empId === empId && l.from <= iso && l.to >= iso);
-}
-
-function shiftLeaveAnchor(dir) {
- const tab = state.subTab.leaves || 'month';
- const d = new Date(state.leaveAnchor + 'T00:00:00');
- if (tab === 'day') d.setDate(d.getDate() + dir);
- else if (tab === 'week') d.setDate(d.getDate() + dir * 7);
- else if (tab === 'month') d.setMonth(d.getMonth() + dir);
- else if (tab === 'quarter') d.setMonth(d.getMonth() + dir * 3);
- else d.setFullYear(d.getFullYear() + dir);
- state.leaveAnchor = toISO(d);
- saveState();
- renderAll();
-}
-
-function renderLeavesModule() {
- const tab = state.subTab.leaves || 'month';
- const anchor = new Date(state.leaveAnchor + 'T00:00:00');
- const y = anchor.getFullYear(), m = anchor.getMonth();
- const months = ['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
- const conflicts = detectLeaveConflicts();
-
- let periodLabel = '';
- if (tab === 'day') periodLabel = fmtDate(state.leaveAnchor);
- else if (tab === 'week') {
- const mon = new Date(anchor); mon.setDate(anchor.getDate() - ((anchor.getDay()+6)%7));
- const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
- periodLabel = `${fmtDate(toISO(mon))} - ${fmtDate(toISO(sun))}`;
- } else if (tab === 'month') periodLabel = `${months[m]} ${y}`;
- else if (tab === 'quarter') periodLabel = `Q${Math.floor(m/3)+1} ${y}`;
- else periodLabel = `Rok ${y}`;
-
- const legend = Object.entries(LEAVE_TYPES).map(([k, v]) => `<span class="badge ${v.cls}">${v.short} - ${v.label}</span>`).join(' ');
-
- const conflictBanner = conflicts.length
- ? `<div class="alert-banner">Strażnik obsady - wykryto kolizje w obszarach krytycznych:<br>${conflicts.map(c => `• <strong>${esc(c.area)}</strong>: ${esc(c.empA)} oraz ${esc(c.empB)} (${fmtDate(c.from)} - ${fmtDate(c.to)})`).join('<br>')}</div>`
- : `<div class="alert-banner ok">Strażnik obsady: Brak kolizji urlopowych w obszarach krytycznych.</div>`;
-
- let mainContent = '';
- const empsById = Object.fromEntries(state.employees.map(e => [e.id, e]));
-
- if (tab === 'day') {
- const iso = state.leaveAnchor;
- const absent = state.employees.map(e => ({ e, lv: getLeaveForEmpOnDate(e.id, iso) })).filter(x => x.lv);
- const present = state.employees.filter(e => !getLeaveForEmpOnDate(e.id, iso));
- mainContent = `
- <div class="grid-2">
- <div class="card">
- <div class="card-head"><div class="card-title">Nieobecni w dniu ${fmtDate(iso)} (${absent.length})</div></div>
- <div class="item-list">
- ${absent.length ? absent.map(({e, lv}) => {
- const lt = LEAVE_TYPES[lv.type] || LEAVE_TYPES.UW;
- const dep = empsById[lv.deputyId];
- return `<div class="list-row clickable" onclick="openLeaveModal('${lv.id}')">
- <div>
- <div style="font-weight:800;">${esc(e.name)} <span class="badge ${lt.cls}">${lt.short}</span></div>
- <div class="card-sub">Obszar: ${esc(e.area)} · Zastępca: <strong>${esc(dep ? dep.name : 'Brak')}</strong></div>
- </div>
- <span class="card-sub num">${fmtDate(lv.from)} - ${fmtDate(lv.to)}</span>
- </div>`;
- }).join('') : '<div class="empty-state">Pełna obsada tego dnia!</div>'}
- </div>
- </div>
- <div class="card">
- <div class="card-head"><div class="card-title">Obecni na stanowisku (${present.length}/${state.employees.length})</div></div>
- <div class="item-list">
- ${present.map(e => `<div class="list-row"><div><strong>${esc(e.name)}</strong><div class="card-sub">${esc(e.role)}</div></div><span class="badge b-ok">${esc(e.area)}</span></div>`).join('')}
- </div>
- </div>
- </div>`;
- } else if (tab === 'week' || tab === 'month') {
- const dates = [];
- if (tab === 'week') {
- const mon = new Date(anchor); mon.setDate(anchor.getDate() - ((anchor.getDay()+6)%7));
- for (let i = 0; i < 7; i++) { const d = new Date(mon); d.setDate(mon.getDate()+i); dates.push(d); }
- } else {
- const daysInM = new Date(y, m + 1, 0).getDate();
- for (let i = 1; i <= daysInM; i++) dates.push(new Date(y, m, i));
- }
- const today = todayISO(0);
- const dn = ['Nd','Pn','Wt','Śr','Cz','Pt','Sb'];
- mainContent = `
- <div class="card">
- <div class="card-head"><div class="card-title">Grafik obecności i urlopów (Gantt)</div><span class="card-sub">Kliknij kolorową komórkę, aby edytować</span></div>
- <div class="table-wrap">
- <table class="gantt-table">
- <thead>
- <tr>
- <th class="emp-col">Pracownik / Obszar</th>
- ${dates.map(d => {
- const iso = toISO(d);
- const wk = d.getDay()===0||d.getDay()===6;
- return `<th class="${wk?'gantt-weekend':''} ${iso===today?'gantt-today':''}">${d.getDate()}<br><span style="font-size:9px;opacity:0.7;">${dn[d.getDay()]}</span></th>`;
- }).join('')}
- </tr>
- </thead>
- <tbody>
- ${state.employees.map(e => `
- <tr>
- <td class="emp-col">${esc(e.name)}<div style="font-size:10px;color:var(--muted);font-weight:600;">${esc(e.area)}</div></td>
- ${dates.map(d => {
- const iso = toISO(d);
- const wk = d.getDay()===0||d.getDay()===6;
- const lv = getLeaveForEmpOnDate(e.id, iso);
- if (lv && !wk) {
- const lt = LEAVE_TYPES[lv.type] || LEAVE_TYPES.UW;
- return `<td class="${lt.cls}" style="cursor:pointer;" title="${esc(e.name)}: ${lt.label} (${fmtDate(lv.from)}-${fmtDate(lv.to)})" onclick="openLeaveModal('${lv.id}')">${lt.short}</td>`;
- }
- return `<td class="${wk?'gantt-weekend':''} ${iso===today?'gantt-today':''}" style="cursor:pointer;" onclick="openLeaveModal('','${e.id}','${iso}')"></td>`;
- }).join('')}
- </tr>`).join('')}
- </tbody>
- </table>
- </div>
- </div>`;
- } else if (tab === 'quarter') {
- const qStartM = Math.floor(m / 3) * 3;
- const qMonths = [qStartM, qStartM+1, qStartM+2];
- mainContent = `
- <div class="card">
- <div class="card-head"><div class="card-title">Zestawienie kwartalne - dni nieobecności</div></div>
- <div class="table-wrap">
- <table class="data-table" style="min-width:600px;">
- <thead><tr><th>Pracownik</th><th>Obszar</th>${qMonths.map(qm => `<th>${months[qm]}</th>`).join('')}<th>Razem Q${Math.floor(m/3)+1}</th></tr></thead>
- <tbody>
- ${state.employees.map(e => {
- let qSum = 0;
- const cells = qMonths.map(qm => {
- const mFrom = `${y}-${String(qm+1).padStart(2,'0')}-01`;
- const mTo = toISO(new Date(y, qm+1, 0));
- let dCnt = 0;
- state.leaves.filter(l => l.empId === e.id).forEach(l => {
- const s = l.from > mFrom ? l.from : mFrom;
- const en = l.to < mTo ? l.to : mTo;
- if (s <= en) dCnt += workdaysBetween(s, en);
- });
- qSum += dCnt;
- return `<td class="num">${dCnt ? `<span class="badge b-info">${dCnt} dni</span>` : '—'}</td>`;
- }).join('');
- return `<tr><td><strong>${esc(e.name)}</strong></td><td>${esc(e.area)}</td>${cells}<td class="num"><strong>${qSum} dni</strong></td></tr>`;
- }).join('')}
- </tbody>
- </table>
- </div>
- </div>`;
- } else {
- // Rok + Pula urlopowa + Heatmapa
- const heat = [];
- for (let mm = 0; mm < 12; mm++) {
- const mFrom = `${y}-${String(mm+1).padStart(2,'0')}-01`;
- const mTo = toISO(new Date(y, mm+1, 0));
- let totalDays = 0;
- state.leaves.forEach(l => {
- const s = l.from > mFrom ? l.from : mFrom;
- const en = l.to < mTo ? l.to : mTo;
- if (s <= en) totalDays += workdaysBetween(s, en);
- });
- heat.push({ name: months[mm].slice(0,3), days: totalDays });
- }
- const maxH = Math.max(1, ...heat.map(h => h.days));
-
- mainContent = `
- <div class="card">
- <div class="card-head"><div class="card-title">Heatmapa obłożenia urlopami - Rok ${y}</div><span class="card-sub">Łączna liczba dni nieobecności zespołu w miesiącu</span></div>
- <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;">
- ${heat.map(h => {
- const intensity = h.days / maxH;
- const bg = h.days === 0 ? 'var(--glass-input)' : (intensity > 0.65 ? 'var(--danger-soft)' : (intensity > 0.3 ? 'var(--warn-soft)' : 'var(--info-soft)'));
- return `<div style="padding:10px;border-radius:12px;border:1px solid var(--border);background:${bg};text-align:center;">
- <div style="font-weight:800;font-size:12px;">${h.name}</div>
- <div class="num" style="font-size:17px;font-weight:900;margin-top:2px;">${h.days} d.</div>
- </div>`;
- }).join('')}
- </div>
- </div>
-
- <div class="card">
- <div class="card-head"><div class="card-title">Bilans i pula urlopowa pracowników (${y})</div></div>
- <div class="table-wrap">
- <table class="data-table" style="min-width:640px;">
- <thead><tr><th>Pracownik</th><th>Obszar</th><th>Zaległy</th><th>Wymiar</th><th>Wykorzystane</th><th>Zaplanowane</th><th>Pozostało</th></tr></thead>
- <tbody>
- ${state.employees.map(e => {
- const pool = Number(e.annual||26) + Number(e.carry||0);
- let used = 0, planned = 0;
- state.leaves.filter(l => l.empId === e.id && (LEAVE_TYPES[l.type]?.countsPool) && l.from.startsWith(String(y))).forEach(l => {
- const wd = workdaysBetween(l.from, l.to);
- if (l.status === 'approved') used += wd; else planned += wd;
- });
- const rem = pool - used - planned;
- return `<tr>
- <td><strong>${esc(e.name)}</strong></td>
- <td>${esc(e.area)}</td>
- <td class="num">${e.carry}</td>
- <td class="num">${e.annual}</td>
- <td class="num">${used}</td>
- <td class="num">${planned}</td>
- <td class="num"><span class="badge ${rem < 5 ? 'b-warn' : 'b-ok'}">${rem} dni</span></td>
- </tr>`;
- }).join('')}
- </tbody>
- </table>
- </div>
- </div>`;
- }
-
- return `
- <div class="card" style="margin-bottom:14px;">
- <div class="card-head">
- <div>
- <div class="card-title">Plan Urlopów i Zarządzanie Personelem</div>
- <div class="card-sub">Widok: ${periodLabel}</div>
- </div>
- <div style="display:flex;gap:6px;align-items:center;">
- <button class="btn btn-soft btn-sm" onclick="shiftLeaveAnchor(-1)">&lt;</button>
- <strong style="font-size:13px;min-width:110px;text-align:center;">${periodLabel}</strong>
- <button class="btn btn-soft btn-sm" onclick="shiftLeaveAnchor(1)">&gt;</button>
- <button class="btn btn-primary btn-sm" onclick="openLeaveModal()">+ Dodaj urlop</button>
- </div>
- </div>
- <div class="scroll-row">${legend}</div>
- </div>
- ${conflictBanner}
- ${mainContent}`;
 }
 
 /* =========================================================
@@ -4192,25 +3862,25 @@ function renderBudgetModule() {
  </div>
  </div>
  <div class="inv-filter-grid">
-  <input class="input" id="invF_date" placeholder="Data (np. 12.2026)" value="${esc(iv.date)}" oninput="setInvFilter('date',this.value)" />
-  <input class="input" id="invF_title" placeholder="Opis kosztu..." value="${esc(iv.title)}" oninput="setInvFilter('title',this.value)" />
-  <input class="input" id="invF_vendor" placeholder="Dostawca..." value="${esc(iv.vendor)}" oninput="setInvFilter('vendor',this.value)" />
-  <input class="input" id="invF_inv" placeholder="Nr faktury..." value="${esc(iv.inv)}" oninput="setInvFilter('inv',this.value)" />
-  <select class="input" onchange="setInvFilter('catId',this.value)">
-   <option value="all" ${iv.catId==='all'?'selected':''}>Kategoria: Wszystkie</option>
-   ${state.budgetCats.map(c => `<option value="${c.id}" ${iv.catId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
-  </select>
-  <select class="input" onchange="setInvFilter('mpkId',this.value)">
-   <option value="all" ${iv.mpkId==='all'?'selected':''}>MPK: Wszystkie</option>
-   ${state.mpks.map(m => `<option value="${m.id}" ${iv.mpkId===m.id?'selected':''}>${esc(m.code)} · ${esc(m.name)}</option>`).join('')}
-  </select>
-  <input class="input num" id="invF_net" placeholder="Netto (np. 4800)" value="${esc(iv.net)}" oninput="setInvFilter('net',this.value)" />
-  <input class="input num" id="invF_gross" placeholder="Brutto (np. 5904)" value="${esc(iv.gross)}" oninput="setInvFilter('gross',this.value)" />
-  <select class="input" onchange="setInvFilter('status',this.value)">
-   <option value="all" ${iv.status==='all'?'selected':''}>Status: Wszystkie</option>
-   <option value="booked" ${iv.status==='booked'?'selected':''}>Zaksięgowane</option>
-   <option value="planned" ${iv.status==='planned'?'selected':''}>Zaplanowane</option>
-  </select>
+ <input class="input" id="invF_date" placeholder="Data (np. 12.2026)" value="${esc(iv.date)}" oninput="setInvFilter('date',this.value)" />
+ <input class="input" id="invF_title" placeholder="Opis kosztu..." value="${esc(iv.title)}" oninput="setInvFilter('title',this.value)" />
+ <input class="input" id="invF_vendor" placeholder="Dostawca..." value="${esc(iv.vendor)}" oninput="setInvFilter('vendor',this.value)" />
+ <input class="input" id="invF_inv" placeholder="Nr faktury..." value="${esc(iv.inv)}" oninput="setInvFilter('inv',this.value)" />
+ <select class="input" onchange="setInvFilter('catId',this.value)">
+ <option value="all" ${iv.catId==='all'?'selected':''}>Kategoria: Wszystkie</option>
+ ${state.budgetCats.map(c => `<option value="${c.id}" ${iv.catId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+ </select>
+ <select class="input" onchange="setInvFilter('mpkId',this.value)">
+ <option value="all" ${iv.mpkId==='all'?'selected':''}>MPK: Wszystkie</option>
+ ${state.mpks.map(m => `<option value="${m.id}" ${iv.mpkId===m.id?'selected':''}>${esc(m.code)} · ${esc(m.name)}</option>`).join('')}
+ </select>
+ <input class="input num" id="invF_net" placeholder="Netto (np. 4800)" value="${esc(iv.net)}" oninput="setInvFilter('net',this.value)" />
+ <input class="input num" id="invF_gross" placeholder="Brutto (np. 5904)" value="${esc(iv.gross)}" oninput="setInvFilter('gross',this.value)" />
+ <select class="input" onchange="setInvFilter('status',this.value)">
+ <option value="all" ${iv.status==='all'?'selected':''}>Status: Wszystkie</option>
+ <option value="booked" ${iv.status==='booked'?'selected':''}>Zaksięgowane</option>
+ <option value="planned" ${iv.status==='planned'?'selected':''}>Zaplanowane</option>
+ </select>
  </div>
  <div class="table-wrap">
  <table class="data-table">
@@ -4765,61 +4435,6 @@ function deleteCurrentEmp() {
  saveState(); closeModal('modalEmp'); renderAll(); showToast('Pracownik usunięty');
 }
 
-function openLeaveModal(id = '', presetEmp = '', presetDate = '') {
- const opts = state.employees.map(e => `<option value="${e.id}">${esc(e.name)} (${esc(e.area)})</option>`).join('');
- document.getElementById('lEmp').innerHTML = opts;
- document.getElementById('lDeputy').innerHTML = opts;
- document.getElementById('lId').value = id;
-
- if (id) {
- const l = state.leaves.find(x => x.id === id);
- document.getElementById('leaveModalTitle').textContent = 'Edytuj wpis urlopowy';
- document.getElementById('btnDelLeave').style.display = 'inline-flex';
- document.getElementById('lEmp').value = l.empId;
- document.getElementById('lType').value = l.type;
- document.getElementById('lFrom').value = l.from;
- document.getElementById('lTo').value = l.to;
- document.getElementById('lDeputy').value = l.deputyId;
- document.getElementById('lStatus').value = l.status;
- document.getElementById('lNote').value = l.note || '';
- } else {
- document.getElementById('leaveModalTitle').textContent = 'Nowy wpis w planie urlopów';
- document.getElementById('btnDelLeave').style.display = 'none';
- if (presetEmp) document.getElementById('lEmp').value = presetEmp;
- if (state.employees.length > 1) document.getElementById('lDeputy').value = state.employees.find(e => e.id !== document.getElementById('lEmp').value)?.id || state.employees[0].id;
- document.getElementById('lType').value = 'UW';
- document.getElementById('lFrom').value = presetDate || todayISO(1);
- document.getElementById('lTo').value = presetDate || todayISO(3);
- document.getElementById('lStatus').value = 'planned';
- document.getElementById('lNote').value = '';
- }
- openModal('modalLeave');
-}
-function saveLeave(e) {
- e.preventDefault();
- const id = document.getElementById('lId').value;
- const from = document.getElementById('lFrom').value;
- const to = document.getElementById('lTo').value;
- if (to < from) { showToast('Data końcowa nie może być wcześniejsza niż początkowa'); return; }
- const payload = {
- id: id || uid('lv'),
- empId: document.getElementById('lEmp').value,
- type: document.getElementById('lType').value,
- from, to,
- deputyId: document.getElementById('lDeputy').value,
- status: document.getElementById('lStatus').value,
- note: document.getElementById('lNote').value.trim()
- };
- if (id) { const idx = state.leaves.findIndex(x=>x.id===id); if(idx>-1) state.leaves[idx]=payload; }
- else state.leaves.push(payload);
- saveState(); closeModal('modalLeave'); renderAll(); showToast('Zapisano w planie urlopów');
-}
-function deleteCurrentLeave() {
- const id = document.getElementById('lId').value;
- state.leaves = state.leaves.filter(x => x.id !== id);
- saveState(); closeModal('modalLeave'); renderAll(); showToast('Wpis urlopowy usunięty');
-}
-
 function syncGrossFromNet() {
  const n = parseFloat(document.getElementById('xNet').value) || 0;
  const v = parseFloat(document.getElementById('xVat').value) || 0;
@@ -5240,12 +4855,12 @@ function focusKeep(id, val) {
 
 /* MASTER RENDER */
 function renderAll() {
+ if (state.module === 'leaves') state.module = 'tasks';
  document.documentElement.setAttribute('data-theme', state.theme || 'light-blue');
  document.querySelectorAll('.mod-btn').forEach(b => b.classList.toggle('active', b.dataset.mod === state.module));
 
  const subLabels = {
  tasks: 'Zadania i Aktionsplan SCM',
- leaves: 'Plan Urlopów i Personel',
  budget: 'Budżet Działu Logistyki',
  fleet: 'Auto Służbowe i Flota',
  exec: 'Zarządzanie i KPI Dyrektora'
@@ -5264,7 +4879,6 @@ function renderAll() {
 
  const root = document.getElementById('appRoot');
  if (state.module === 'tasks') root.innerHTML = renderTasksModule();
- else if (state.module === 'leaves') root.innerHTML = renderLeavesModule();
  else if (state.module === 'budget') root.innerHTML = renderBudgetModule();
  else if (state.module === 'fleet') root.innerHTML = renderFleetModule();
  else root.innerHTML = renderExecModule();
