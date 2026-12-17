@@ -469,6 +469,13 @@
  .skill-th-drag { cursor: grab; user-select: none; }
  .skill-th-drag:active { cursor: grabbing; }
  .skill-th-drag.drag-over { outline: 2px dashed var(--accent); outline-offset: -3px; }
+ .emp-row-grip { opacity: 0.48; font-size: 11px; line-height: 1.25; cursor: grab; user-select: none; flex-shrink: 0; }
+ .emp-drag-row td.skill-sticky:active .emp-row-grip { cursor: grabbing; }
+ .emp-drag-row.drag-over td { box-shadow: inset 0 2.5px 0 var(--accent), inset 0 -2.5px 0 var(--accent); }
+ .emp-drag-row.drag-over td:not(.skill-sticky) { background: var(--accent-soft); }
+ .emp-order-item { cursor: grab; user-select: none; transition: border-color 0.14s, background 0.14s; }
+ .emp-order-item:active { cursor: grabbing; }
+ .emp-order-item.drag-over { outline: 2px dashed var(--accent); outline-offset: -3px; background: var(--accent-soft); }
 
  /* MULTI-SELECT CRITICAL AREAS (PLAN URLOPÓW 2027 STYLE) */
  .ca-box {
@@ -1129,6 +1136,25 @@
  </div>
 </div>
 
+<!-- MODAL: KOLEJNOŚĆ PRACOWNIKÓW -->
+<div class="modal-bg" id="modalEmpOrder" onclick="bgClose(event,'modalEmpOrder')">
+ <div class="modal" style="max-width:560px;">
+ <div class="modal-head">
+ <div class="modal-title" id="empOrderModalTitle">Kolejność pracowników w całej aplikacji</div>
+ <button class="close-x" onclick="closeModal('modalEmpOrder')">&times;</button>
+ </div>
+ <div class="card-sub" id="lblEmpOrderHint" style="margin-bottom:10px;">Przeciągnij wiersz albo użyj strzałek góra / dół. Ten sam układ obowiązuje w Matrycy Kompetencji, Widoku indywidualnym, Zakresie obowiązków, Zespole i eksporcie Excel (.xlsx).</div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+ <button type="button" class="btn btn-soft btn-sm" id="btnSortEmpAZ" onclick="sortEmployeesAlpha(1)">Sortuj A &rarr; Z</button>
+ <button type="button" class="btn btn-soft btn-sm" id="btnSortEmpZA" onclick="sortEmployeesAlpha(-1)">Sortuj Z &rarr; A</button>
+ </div>
+ <div id="empOrderList" style="max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+ <div class="modal-actions">
+ <button type="button" class="btn btn-primary" style="flex:1;" onclick="closeModal('modalEmpOrder')">Gotowe</button>
+ </div>
+ </div>
+</div>
+
 <!-- MODAL: EDYCJA POZYCJI ZAKRESU OBOWIĄZKÓW -->
 <div class="modal-bg" id="modalDuty" onclick="bgClose(event,'modalDuty')">
  <div class="modal" style="max-width:540px;">
@@ -1293,7 +1319,7 @@
  <div class="field"><label>Nr faktury / paragonu</label><input type="text" id="flInv" class="input" placeholder="opcjonalnie" /></div>
  </div>
  <div class="modal-actions">
- <button type="button" id="btnDelFl" class="btn btn-danger" style="display:none;" onclick="deleteCurrentFleetLog()">Usuń</button>
+  <button type="button" id="btnDelFl" class="btn btn-danger" style="display:none;" onclick="deleteCurrentFleetLog()">Usuń</button>
  <button type="button" class="btn btn-soft" onclick="closeModal('modalFleetLog')">Anuluj</button>
  <button type="submit" class="btn btn-primary" style="flex:1;">Zapisz wpis</button>
  </div>
@@ -1450,7 +1476,7 @@ const STORAGE_KEY = 'actionsplan_scm_v1';
 /* =========================================================
    BILINGUAL ENGINE (PL <-> DE)
    ========================================================= */
-const UI_DE = {"Zadania":"Aufgaben","Budżet":"Budget","Flota":"Fuhrpark","Zarządzanie":"Management","Motyw":"Design","Kopia":"Backup","Motyw i kopia JSON":"Design und JSON-Backup","Pobierz kopię zapasową JSON":"JSON-Backup herunterladen","Dodaj":"Hinzufügen","Aktionsplan & Logistyka":"Aktionsplan & Logistik","Zadania i Aktionsplan SCM":"Aufgaben und Aktionsplan SCM","Budżet Działu Logistyki":"Budget der Logistikabteilung","Auto Służbowe i Flota":"Dienstwagen und Fuhrpark","Zarządzanie i KPI Dyrektora":"Management und Direktoren-KPIs","Start":"Start","Aktionsplan":"Aktionsplan","Raporty":"Berichte","Projekty":"Projekte","Zespół / Konto":"Team / Konto","Pulpit":"Dashboard","Wykresy":"Diagramme","Faktury":"Rechnungen","MPK":"KSt","Kategorie":"Kategorien","Dziennik":"Fahrtenbuch","Statystyki":"Statistik","Umowa / Auto":"Vertrag / Pkw","Kokpit KPI":"KPI-Cockpit","Kompetencje":"Kompetenzen","Zezwolenia":"Genehmigungen","Spotkania 1:1":"Meetings 1:1","Motywy Glassmorphism (12) i Dane":"Glassmorphism-Designs (12) & Daten","6 jasnych motywów":"6 helle Designs","6 ciemnych motywów OLED":"6 dunkle OLED-Designs","Pobierz kopię JSON":"JSON-Backup laden","Wczytaj kopię JSON":"JSON-Backup importieren","Reset do domyślnych":"Standarddaten wiederherstellen","Królewski Błękit":"Königsblau","Koralowy Kwarc":"Korallenquarz","Szlachetna Szałwia":"Edler Salbei","Złoty Beż":"Goldbeige","Wino i Bordo":"Weinrot & Bordeaux","Stalowy Popiel":"Stahlgrau","Nocny Granat":"Nachtblau","Czerń OLED & Koral":"OLED-Schwarz & Koralle","Głęboki Szmaragd":"Tiefes Smaragdgrün","Królewskie Bordo":"Königliches Bordeaux","Ciemny Koniak":"Dunkler Cognac","Ciemny Grafit":"Dunkles Graphit","Usuń":"Löschen","Anuluj":"Abbrechen","Zapisz":"Speichern","Zapisz pozycję":"Position speichern","Zapisz projekt":"Projekt speichern","Zapisz koszt":"Kosten speichern","Zapisz MPK":"KSt speichern","Zapisz wpis":"Eintrag speichern","Zapisz pojazd":"Fahrzeug speichern","Zapisz notatkę":"Notiz speichern","Zapisz KPI":"KPIs speichern","Nowa pozycja w Aktionsplanie":"Neue Position im Aktionsplan","Nr (Pos.)":"Nr. (Pos.)","Priorytet (Priorität)":"Priorität","Wysoki (Hoch)":"Hoch","Średni (Mittel)":"Mittel","Niski (Niedrig)":"Niedrig","Lokalizacja / Zakres":"Standort / Bereich","Polska (PL)":"Polen (PL)","Centrala (DE)":"Zentrale (DE)","Wspólne (PL/DE)":"Gemeinsam (PL/DE)","Obszar / Akcja (Aktion)":"Bereich / Aktion","np. Opakowania KLT, SAP S/4HANA, Cło":"z. B. KLT-Behälter, SAP S/4HANA, Zoll","Projekt":"Projekt","Stan obecny / Opis problemu (Stand / Beschreibung)":"Aktueller Stand / Problembeschreibung","Krótki opis stanu wyjściowego":"Kurze Beschreibung der Ausgangslage","Działania do wykonania (Maßnahmen)":"Durchzuführende Maßnahmen","Konkretne kroki, ustalenia, eskalacje...":"Konkrete Schritte, Vereinbarungen, Eskalationen...","Odpowiedzialny (Verantwortlich)":"Verantwortlich","Imię i nazwisko":"Vor- und Nachname","Status":"Status","Otwarte (Offen)":"Offen","W toku (In Arbeit)":"In Arbeit","Wstrzymane (Pausiert)":"Pausiert","Zamknięte (Erledigt)":"Erledigt","Plan zakończenia (Ende Plan)":"Plan-Ende","Zamknięto (Erledigt am)":"Erledigt am","Postęp (Fortschritt)":"Fortschritt","Uwagi zarządcze (Bemerkung)":"Management-Bemerkung","np. Kapazitätsengpass, czeka na decyzję Zarządu":"z. B. Kapazitätsengpass, wartet auf Geschäftsführung","Nowy projekt SCM":"Neues SCM-Projekt","Nazwa projektu":"Projektname","np. Wdrożenie SAP S/4HANA":"z. B. Einführung SAP S/4HANA","Lider projektu":"Projektleiter","np. Piotr Szuchmilski":"z. B. Piotr Szuchmilski","Kolor":"Farbe","Cel / Opis":"Ziel / Beschreibung","Główny rezultat biznesowy":"Wichtigstes Geschäftsergebnis","Pracownik działu":"Abteilungsmitarbeiter","Stanowisko":"Position","np. Specjalista ds. celnych":"z. B. Zollspezialist","Obszar krytyczny (kompetencje / zastępstwa)":"Kritischer Bereich (Kompetenzen / Vertretung)","Zarządzanie SCM":"SCM-Management","Cło i Eksport":"Zoll und Export","Opakowania KLT":"KLT-Behälter","Magazyn i Wysyłki":"Lager und Versand","Planowanie / Zakupy":"Planung / Einkauf","Lokalizacja":"Standort","Niemcy (DE)":"Deutschland (DE)","Wymiar urlopu (dni/rok)":"Jahresurlaub (Tage/Jahr)","Urlop zaległy (dni)":"Resturlaub (Tage)","Nowa pozycja budżetowa":"Neue Budgetposition","Tytuł / Opis kosztu":"Titel / Kostenbeschreibung","np. Hotel Münster delegacja":"z. B. Hotel Münster Dienstreise","Dostawca / Kontrahent":"Lieferant / Vertragspartner","np. Gerlach, Orlen, Booking":"z. B. Gerlach, Orlen, Booking","Kategoria":"Kategorie","Centrum Kosztów (MPK)":"Kostenstelle (KSt)","Kwota Netto (PLN)":"Nettobetrag (PLN)","Stawka VAT":"MwSt.-Satz","0% / zw.":"0% / steuerfrei","Kwota Brutto (PLN)":"Bruttobetrag (PLN)","Data":"Datum","Nr faktury / dokumentu":"Rechnungs- / Belegnr.","np. FV/2026/12/014":"z. B. RE/2026/12/014","Zaksięgowane":"Gebucht","Zaplanowane":"Geplant","Kod MPK":"KSt-Code","np. MPK 4100":"z. B. KSt 4100","Nazwa":"Bezeichnung","np. Dział Logistyki":"z. B. Abteilung Logistik","Miesięczny limit budżetu netto (PLN)":"Monatliches Netto-Budgetlimit (PLN)","Nowy wpis - Auto służbowe":"Neuer Eintrag - Dienstwagen","Rodzaj wpisu":"Eintragsart","Tankowanie":"Tankvorgang","Koszt floty (serwis/myjnia/autostrada)":"Fuhrparkkosten (Service/Wäsche/Maut)","Przejazd / Delegacja":"Fahrt / Dienstreise","Charakter":"Nutzungsart","Służbowy":"Dienstlich","Prywatny":"Privat","Licznik (km)":"Kilometerstand (km)","Dystans (km, opcj.)":"Distanz (km, opt.)","np. 240":"z. B. 240","Litry (dla paliwa)":"Liter (für Kraftstoff)","Płatność":"Zahlungsart","Karta paliwowa":"Tankkarte","Faktura firmowa":"Firmenrechnung","Prywatne (do zwrotu)":"Privat (zur Erstattung)","Opis / Trasa / Stacja":"Beschreibung / Strecke / Tankstelle","np. Orlen S5, Trasa Leszno - Poznań":"z. B. Orlen S5, Strecke Leszno - Posen","Nr faktury / paragonu":"Rechnungs- / Belegnummer","opcjonalnie":"optional","Konfiguracja auta służbowego":"Dienstwagen-Konfiguration","Nazwa (Marka i model)":"Bezeichnung (Marke und Modell)","Nr rejestracyjny":"Kennzeichen","Aktualny licznik (km)":"Aktueller Kilometerstand (km)","Licznik startowy (km)":"Start-Kilometerstand (km)","Limit roczny leasingu (km)":"Jährliches Leasinglimit (km)","Firma leasingowa / Opiekun":"Leasinggesellschaft / Betreuer","Koniec umowy leasingu":"Leasingvertragsende","Przegląd okresowy":"Periodische Inspektion","Ubezpieczenie OC/AC":"Kfz-Versicherung","Wymiana opon":"Reifenwechsel","Nowe zezwolenie / umowa":"Neue Genehmigung / Vertrag","Nazwa dokumentu / umowy":"Dokument- / Vertragsname","np. Pozwolenie AEOF, Deklaracje LLE 2027":"z. B. AEOF-Bewilligung, LLE-Erklärungen 2027","Cło i AEO":"Zoll und AEO","Umowa spedycyjna":"Speditionsvertrag","Agencja celna":"Zollagentur","Audyt / ISO":"Audit / ISO","Leasing / Magazyn":"Leasing / Lager","Data ważności / termin":"Gültigkeitsdatum / Frist","Właściciel / Odpowiedzialny":"Eigentümer / Verantwortlicher","Nr referencyjny / Partner":"Referenznummer / Partner","Uwagi":"Bemerkungen","Nowa notatka ze spotkania":"Neue Besprechungsnotiz","Temat spotkania":"Besprechungsthema","np. Status Q4 z Zarządem":"z. B. Q4-Status mit der Geschäftsführung","Typ":"Typ","1:1 Zespół":"1:1 Team","Zarząd PL":"Geschäftsführung PL","Centrala DE":"Zentrale DE","Dostawca / Agencja":"Lieferant / Agentur","Uczestnicy":"Teilnehmer","np. Janusz Rodzki, Marcus Garthe":"z. B. Janusz Rodzki, Marcus Garthe","Ustalenia i notatki":"Vereinbarungen und Notizen","Główne punkty rozmowy...":"Wichtigste Gesprächspunkte...","Kluczowa decyzja / Akcja do wykonania":"Schlüsselentscheidung / Maßnahme","Możesz ją potem 1 kliknięciem wysłać do Aktionsplanu":"Kann mit 1 Klick in den Aktionsplan übernommen werden","Edytuj wskaźniki KPI działu":"Abteilungs-KPIs bearbeiten","OTD - Terminowość dostaw (%)":"OTD - Liefertermintreue (%)","Cel OTD (%)":"OTD-Ziel (%)","Reklamacje logistyczne (szt.)":"Logistikreklamationen (Stk.)","Koszt reklamacji (PLN)":"Reklamationskosten (PLN)","Saldo opakowań KLT u klientów (szt.)":"KLT-Behältersaldo bei Kunden (Stk.)","Miesiąc raportu":"Berichtsmonat","np. Grudzień 2026":"z. B. Dezember 2026","Wdrożenie SAP S/4HANA & GTS":"Einführung SAP S/4HANA & GTS","Migracja procesów logistycznych i celnych na S/4HANA":"Migration der Logistik- und Zollprozesse auf S/4HANA","Obieg Opakowań Zwrotnych (KLT)":"Mehrwegverpackungskreislauf (KLT)","Kontrola sald u klientów, palety i cykl mycia Comepack":"Saldenkontrolle bei Kunden, Paletten und Comepack-Waschzyklus","Polityka Celna, AEOF i LLE":"Zollpolitik, AEOF und LLE","Zezwolenia celne, pochodzenie towarów i audyty":"Zollbewilligungen, Warenursprung und Audits","Operacje Magazynowe i Zespół":"Lagerbetrieb und Team","Inwentaryzacja, szkolenia, procedury i reklamacje":"Inventur, Schulungen, Prozesse und Reklamationen","Kierownik Logistyki i Polityki Celnej":"Leiter Logistik und Zollpolitik","Specjalista ds. Logistyki i Opakowań":"Spezialist für Logistik und Verpackungen","Specjalista ds. Celnych / GTS":"Zollspezialist / GTS","Specjalista ds. Logistyki":"Logistikspezialist","Specjalista ds. Transportu i Cła":"Spezialist für Transport und Zoll","Koordynator Magazynu i Wysyłek":"Koordinator Lager und Versand","Młodszy Specjalista Logistyki":"Junior-Logistikspezialist","MPK 4100":"KSt 4100","MPK 4120":"KSt 4120","MPK 4150":"KSt 4150","MPK 4900":"KSt 4900","Dział Logistyki (Operacje)":"Abteilung Logistik (Betrieb)","Polityka Celna i Eksport":"Zollpolitik und Export","Karta Firmowa / Delegacje":"Firmenkarte / Dienstreisen","Inwestycje CAPEX Magazyn":"CAPEX-Investitionen Lager","Koszty personelu":"Personalkosten","Wynagrodzenia i nadgodziny":"Gehälter und Überstunden","Premie i nagrody":"Prämien und Boni","Szkolenia, certyfikaty i rekrutacja":"Schulungen, Zertifikate und Recruiting","Delegacje i reprezentacja":"Dienstreisen und Repräsentation","Paliwo służbowe":"Dienstkraftstoff","Hotele, noclegi i bilety":"Hotels, Übernachtungen und Tickets","Kolacje biznesowe i upominki":"Geschäftsessen und Geschenke","Biuro i IT":"Büro und IT","Sprzęt IT, telefony i wyposażenie biura":"IT-Hardware, Telefone und Büroausstattung","Licencje oprogramowania (WinSAD / IT / AI)":"Softwarelizenzen (WinSAD / IT / KI)","Operacje logistyczne":"Logistikbetrieb","Transport, spedycja i ekspresy":"Transport, Spedition und Expressfahrten","Opakowania zwrotne KLT / palety / mycie":"Mehrwegverpackungen KLT / Paletten / Reinigung","Cło i doradztwo":"Zoll und Beratung","Agencje celne i doradztwo (Gerlach)":"Zollagenturen und Beratung (Gerlach)","Inwestycje (CAPEX)":"Investitionen (CAPEX)","Wózki, sprzęt magazynowy i wdrożenia":"Stapler, Lagerausrüstung und Einführungen","Doradztwo celne - abonament miesięczny":"Zollberatung - Monatspauschale","Hotel Münster + kolacja z centralą DE":"Hotel Münster + Abendessen mit Zentrale DE","Mycie i serwis pojemników KLT (partia 12)":"Reinigung und Service KLT-Behälter (Charge 12)","Paliwo służbowe - karta Orlen Flota":"Dienstkraftstoff - Orlen Flottenkarte","Premie kwartalne zespołu logistyki":"Quartalsprämien Logistikteam","Dział Kadr / Płace":"Personalabteilung / Lohnbuchhaltung","Upominki świąteczne dla partnerów i zespołu":"Weihnachtsgeschenke für Partner und Team","Audi Q3 40 TFSI Quattro (Służbowe)":"Audi Q3 40 TFSI Quattro (Dienstwagen)","VW Financial Services (Opiekun: Jan Kowalski)":"VW Financial Services (Betreuer: Jan Kowalski)","Orlen S5 - powrót z Poznania":"Orlen S5 - Rückfahrt aus Posen","Delegacja: Rydzyna - Wrocław (spotkanie spedycja)":"Dienstreise: Rydzyna - Breslau (Speditionstermin)","Myjnia ręczna + przygotowanie auta":"Handwäsche + Fahrzeugaufbereitung","Shell Leszno - wyjazd weekendowy":"Shell Leszno - Wochenendfahrt","Grudzień 2026":"Dezember 2026","Eksport poza UE":"Drittlandexport","Reklamacje":"Reklamationen","Certyfikat AEOF (Upoważniony Przedsiębiorca)":"AEOF-Zertifikat (Zugelassener Wirtschaftsbeteiligter)","Przegląd samooceny raz w roku":"Jährliche Überprüfung der Selbstbewertung","Deklaracje długoterminowe LLE 2027":"Langzeitlieferantenerklärungen LLE 2027","SAP GTS / Klienci UE":"SAP GTS / EU-Kunden","Wymaga wysyłki przed końcem roku":"Versand vor Jahresende erforderlich","Umowa na obsługę celną - Gerlach Poznań":"Zollabwicklungsvertrag - Gerlach Posen","Weryfikacja stawek na nowy rok":"Überprüfung der Tarife für das neue Jahr","Umowa spedycyjna (Raben / DHL)":"Speditionsvertrag (Raben / DHL)","Negocjacje korekty paliwowej":"Verhandlung des Treibstoffzuschlags","Status miesięczny z Zarządem PL":"Monatsstatus mit der Geschäftsführung PL","Omówiono przejęcie pełnej odpowiedzialności za dział Logistyki i Polityki Celnej, stan rekrutacji Specjalisty Celnego oraz budżet na Q1.":"Besprechung der vollständigen Übernahme der Abteilung Logistik und Zollpolitik, Stand der Rekrutierung des Zollspezialisten sowie Q1-Budget.","Przygotować finalną prognozę kosztów agencji celnej na Q1 2027":"Finale Kostenprognose der Zollagentur für Q1 2027 erstellen","Call operacyjny z Centralą DE (Telgte)":"Operativer Call mit der Zentrale DE (Telgte)","Ustalono priorytety dla migracji SAP S/4HANA oraz zamknięcia zaległych EVE z Niemiec.":"Prioritäten für die SAP S/4HANA-Migration und den Abschluss offener EVE aus Deutschland festgelegt.","Zweryfikować uprawnienia SAP GTS dla zespołu PL z działem IT DE":"SAP GTS-Berechtigungen für das PL-Team mit der IT DE abstimmen","Program Cenzartowicz":"Programm Cenzartowicz","PUESC":"PUESC","SAP GTS":"SAP GTS","Export poza UE":"Export außerhalb EU","Import spoza UE":"Import außerhalb EU","Intrastat":"Intrastat","Program Supply":"Programm Supply","Opakowania wielokrotnego użytku":"Mehrwegverpackungen","SAP R/3":"SAP R/3","SAP S/4HANA":"SAP S/4HANA","WNT (wewnątrzwspólnotowe nabycie towarów)":"WNT (Innergem. Erwerb)","WDT (wewnątrzwspólnotowe dostawy towarów)":"WDT (Innergem. Lieferung)","Zwroty towarów":"Warenretouren","Inwentaryzacja (dokumenty)":"Inventur (Dokumente)","Starszy Specjalista ds. Logistyki i Spraw Celnych":"Senior Spezialist für Logistik und Zoll","Specjalista ds. Logistyki i Spraw Celnych":"Spezialist für Logistik und Zoll","Referent ds. Logistyki":"Logistik-Sachbearbeiter","Zakres obowiązków":"Aufgabenbereich","Zarządzanie działem":"Abteilungsleitung","D3 Citrix / SAP Workflow":"D3 Citrix / SAP Workflow","Transport i spedycja (CMR)":"Transport und Spedition (CMR)","Przerób uszlachetniający (EX/OC)":"Aktive Veredelung (EX/OC)","Rejestry VAT / Art. 33a / TPR-C":"MwSt.-Register / Art. 33a / TPR-C","Kierownik logistyki":"Leiter Logistik","Edytuj dane pracownika":"Mitarbeiterdaten bearbeiten","Nazwisko i imię":"Nachname und Vorname","Oficjalne stanowisko":"Offizielle Position","Obszary krytyczne (strażnik kolizji)":"Kritische Bereiche (Kollisionswächter)","Zaznacz wszystkie":"Alle auswählen","Wyczyść":"Leeren","Usuń pracownika":"Mitarbeiter löschen","Zapisz pracownika":"Mitarbeiter speichern","Gotowe":"Fertig","Cały zespół (Tabela)":"Gesamtes Team (Tabelle)","Widok indywidualny (Rozmowa roczna)":"Einzelansicht (Jahresgespräch)","Kolumny":"Spalten","Zarządzanie kolumnami Matrycy Kompetencji":"Spaltenverwaltung der Kompetenzmatrix","Nowa kolumna / proces (PL)":"Neue Spalte / Prozess (PL)","Nazwa niemiecka (DE, opcjonalnie)":"Deutscher Name (DE, optional)","Domyślny poziom dla zespołu:":"Standardstufe für das Team:","0 (Brak)":"0 (Keine)","1 (Podstawy)":"1 (Grundlagen)","2 (Samodzielny)":"2 (Selbstständig)","4 (Nie dotyczy)":"4 (Entfällt)","+ Dodaj kolumnę":"+ Spalte hinzufügen","Aktualne kolumny w tabeli (zmień nazwę, kolejność lub usuń):":"Aktuelle Spalten in der Tabelle (umbenennen, sortieren oder löschen):","Edytuj pozycję zakresu obowiązków":"Aufgabenposition bearbeiten","Sekcja":"Bereich","LP / Numer punktu":"Pos. / Punktnummer","Czynność / Opis obowiązku":"Tätigkeit / Aufgabenbeschreibung","Osoba odpowiedzialna":"Verantwortliche Person","Zastępstwo":"Vertretung","Dodaj nowego pracownika":"Neuen Mitarbeiter hinzufügen","Dodaj nowy obszar krytyczny...":"Neuen kritischen Bereich hinzufügen...","+ Dodaj":"+ Hinzufügen","Priorytety: Wszystkie":"Prioritäten: Alle","Priorytety":"Prioritäten","Data rozmowy":"Gesprächsdatum","Zarchiwizuj rozmowę":"Gespräch archivieren","Archiwum rozmów":"Gesprächsarchiv","Bieżąca karta robocza":"Aktuelle Arbeitskarte","Data i czytelny podpis Pracownika":"Datum und leserliche Unterschrift des Mitarbeiters","Data i podpis Przełożonego":"Datum und Unterschrift des Vorgesetzten","Logo firmy na wydruku / PDF (prawy górny róg)":"Firmenlogo auf Ausdruck / PDF (oben rechts)","Wgraj logo (PNG / JPG / SVG)":"Logo hochladen (PNG / JPG / SVG)","Przywróć domyślne":"Standard wiederherstellen","Logo wydruku":"Drucklogo"};
+const UI_DE = {"Zadania":"Aufgaben","Budżet":"Budget","Flota":"Fuhrpark","Zarządzanie":"Management","Motyw":"Design","Kopia":"Backup","Motyw i kopia JSON":"Design und JSON-Backup","Pobierz kopię zapasową JSON":"JSON-Backup herunterladen","Dodaj":"Hinzufügen","Aktionsplan & Logistyka":"Aktionsplan & Logistik","Zadania i Aktionsplan SCM":"Aufgaben und Aktionsplan SCM","Budżet Działu Logistyki":"Budget der Logistikabteilung","Auto Służbowe i Flota":"Dienstwagen und Fuhrpark","Zarządzanie i KPI Dyrektora":"Management und Direktoren-KPIs","Start":"Start","Aktionsplan":"Aktionsplan","Raporty":"Berichte","Projekty":"Projekte","Zespół / Konto":"Team / Konto","Pulpit":"Dashboard","Wykresy":"Diagramme","Faktury":"Rechnungen","MPK":"KSt","Kategorie":"Kategorien","Dziennik":"Fahrtenbuch","Statystyki":"Statistik","Umowa / Auto":"Vertrag / Pkw","Kokpit KPI":"KPI-Cockpit","Kompetencje":"Kompetenzen","Zezwolenia":"Genehmigungen","Spotkania 1:1":"Meetings 1:1","Motywy Glassmorphism (12) i Dane":"Glassmorphism-Designs (12) & Daten","6 jasnych motywów":"6 helle Designs","6 ciemnych motywów OLED":"6 dunkle OLED-Designs","Pobierz kopię JSON":"JSON-Backup laden","Wczytaj kopię JSON":"JSON-Backup importieren","Reset do domyślnych":"Standarddaten wiederherstellen","Królewski Błękit":"Königsblau","Koralowy Kwarc":"Korallenquarz","Szlachetna Szałwia":"Edler Salbei","Złoty Beż":"Goldbeige","Wino i Bordo":"Weinrot & Bordeaux","Stalowy Popiel":"Stahlgrau","Nocny Granat":"Nachtblau","Czerń OLED & Koral":"OLED-Schwarz & Koralle","Głęboki Szmaragd":"Tiefes Smaragdgrün","Królewskie Bordo":"Königliches Bordeaux","Ciemny Koniak":"Dunkler Cognac","Ciemny Grafit":"Dunkles Graphit","Usuń":"Löschen","Anuluj":"Abbrechen","Zapisz":"Speichern","Zapisz pozycję":"Position speichern","Zapisz projekt":"Projekt speichern","Zapisz koszt":"Kosten speichern","Zapisz MPK":"KSt speichern","Zapisz wpis":"Eintrag speichern","Zapisz pojazd":"Fahrzeug speichern","Zapisz notatkę":"Notiz speichern","Zapisz KPI":"KPIs speichern","Nowa pozycja w Aktionsplanie":"Neue Position im Aktionsplan","Nr (Pos.)":"Nr. (Pos.)","Priorytet (Priorität)":"Priorität","Wysoki (Hoch)":"Hoch","Średni (Mittel)":"Mittel","Niski (Niedrig)":"Niedrig","Lokalizacja / Zakres":"Standort / Bereich","Polska (PL)":"Polen (PL)","Centrala (DE)":"Zentrale (DE)","Wspólne (PL/DE)":"Gemeinsam (PL/DE)","Obszar / Akcja (Aktion)":"Bereich / Aktion","np. Opakowania KLT, SAP S/4HANA, Cło":"z. B. KLT-Behälter, SAP S/4HANA, Zoll","Projekt":"Projekt","Stan obecny / Opis problemu (Stand / Beschreibung)":"Aktueller Stand / Problembeschreibung","Krótki opis stanu wyjściowego":"Kurze Beschreibung der Ausgangslage","Działania do wykonania (Maßnahmen)":"Durchzuführende Maßnahmen","Konkretne kroki, ustalenia, eskalacje...":"Konkrete Schritte, Vereinbarungen, Eskalationen...","Odpowiedzialny (Verantwortlich)":"Verantwortlich","Imię i nazwisko":"Vor- und Nachname","Status":"Status","Otwarte (Offen)":"Offen","W toku (In Arbeit)":"In Arbeit","Wstrzymane (Pausiert)":"Pausiert","Zamknięte (Erledigt)":"Erledigt","Plan zakończenia (Ende Plan)":"Plan-Ende","Zamknięto (Erledigt am)":"Erledigt am","Postęp (Fortschritt)":"Fortschritt","Uwagi zarządcze (Bemerkung)":"Management-Bemerkung","np. Kapazitätsengpass, czeka na decyzję Zarządu":"z. B. Kapazitätsengpass, wartet auf Geschäftsführung","Nowy projekt SCM":"Neues SCM-Projekt","Nazwa projektu":"Projektname","np. Wdrożenie SAP S/4HANA":"z. B. Einführung SAP S/4HANA","Lider projektu":"Projektleiter","np. Piotr Szuchmilski":"z. B. Piotr Szuchmilski","Kolor":"Farbe","Cel / Opis":"Ziel / Beschreibung","Główny rezultat biznesowy":"Wichtigstes Geschäftsergebnis","Pracownik działu":"Abteilungsmitarbeiter","Stanowisko":"Position","np. Specjalista ds. celnych":"z. B. Zollspezialist","Obszar krytyczny (kompetencje / zastępstwa)":"Kritischer Bereich (Kompetenzen / Vertretung)","Zarządzanie SCM":"SCM-Management","Cło i Eksport":"Zoll und Export","Opakowania KLT":"KLT-Behälter","Magazyn i Wysyłki":"Lager und Versand","Planowanie / Zakupy":"Planung / Einkauf","Lokalizacja":"Standort","Niemcy (DE)":"Deutschland (DE)","Wymiar urlopu (dni/rok)":"Jahresurlaub (Tage/Jahr)","Urlop zaległy (dni)":"Resturlaub (Tage)","Nowa pozycja budżetowa":"Neue Budgetposition","Tytuł / Opis kosztu":"Titel / Kostenbeschreibung","np. Hotel Münster delegacja":"z. B. Hotel Münster Dienstreise","Dostawca / Kontrahent":"Lieferant / Vertragspartner","np. Gerlach, Orlen, Booking":"z. B. Gerlach, Orlen, Booking","Kategoria":"Kategorie","Centrum Kosztów (MPK)":"Kostenstelle (KSt)","Kwota Netto (PLN)":"Nettobetrag (PLN)","Stawka VAT":"MwSt.-Satz","0% / zw.":"0% / steuerfrei","Kwota Brutto (PLN)":"Bruttobetrag (PLN)","Data":"Datum","Nr faktury / dokumentu":"Rechnungs- / Belegnr.","np. FV/2026/12/014":"z. B. RE/2026/12/014","Zaksięgowane":"Gebucht","Zaplanowane":"Geplant","Kod MPK":"KSt-Code","np. MPK 4100":"z. B. KSt 4100","Nazwa":"Bezeichnung","np. Dział Logistyki":"z. B. Abteilung Logistik","Miesięczny limit budżetu netto (PLN)":"Monatliches Netto-Budgetlimit (PLN)","Nowy wpis - Auto służbowe":"Neuer Eintrag - Dienstwagen","Rodzaj wpisu":"Eintragsart","Tankowanie":"Tankvorgang","Koszt floty (serwis/myjnia/autostrada)":"Fuhrparkkosten (Service/Wäsche/Maut)","Przejazd / Delegacja":"Fahrt / Dienstreise","Charakter":"Nutzungsart","Służbowy":"Dienstlich","Prywatny":"Privat","Licznik (km)":"Kilometerstand (km)","Dystans (km, opcj.)":"Distanz (km, opt.)","np. 240":"z. B. 240","Litry (dla paliwa)":"Liter (für Kraftstoff)","Płatność":"Zahlungsart","Karta paliwowa":"Tankkarte","Faktura firmowa":"Firmenrechnung","Prywatne (do zwrotu)":"Privat (zur Erstattung)","Opis / Trasa / Stacja":"Beschreibung / Strecke / Tankstelle","np. Orlen S5, Trasa Leszno - Poznań":"z. B. Orlen S5, Strecke Leszno - Posen","Nr faktury / paragonu":"Rechnungs- / Belegnummer","opcjonalnie":"optional","Konfiguracja auta służbowego":"Dienstwagen-Konfiguration","Nazwa (Marka i model)":"Bezeichnung (Marke und Modell)","Nr rejestracyjny":"Kennzeichen","Aktualny licznik (km)":"Aktueller Kilometerstand (km)","Licznik startowy (km)":"Start-Kilometerstand (km)","Limit roczny leasingu (km)":"Jährliches Leasinglimit (km)","Firma leasingowa / Opiekun":"Leasinggesellschaft / Betreuer","Koniec umowy leasingu":"Leasingvertragsende","Przegląd okresowy":"Periodische Inspektion","Ubezpieczenie OC/AC":"Kfz-Versicherung","Wymiana opon":"Reifenwechsel","Nowe zezwolenie / umowa":"Neue Genehmigung / Vertrag","Nazwa dokumentu / umowy":"Dokument- / Vertragsname","np. Pozwolenie AEOF, Deklaracje LLE 2027":"z. B. AEOF-Bewilligung, LLE-Erklärungen 2027","Cło i AEO":"Zoll und AEO","Umowa spedycyjna":"Speditionsvertrag","Agencja celna":"Zollagentur","Audyt / ISO":"Audit / ISO","Leasing / Magazyn":"Leasing / Lager","Data ważności / termin":"Gültigkeitsdatum / Frist","Właściciel / Odpowiedzialny":"Eigentümer / Verantwortlicher","Nr referencyjny / Partner":"Referenznummer / Partner","Uwagi":"Bemerkungen","Nowa notatka ze spotkania":"Neue Besprechungsnotiz","Temat spotkania":"Besprechungsthema","np. Status Q4 z Zarządem":"z. B. Q4-Status mit der Geschäftsführung","Typ":"Typ","1:1 Zespół":"1:1 Team","Zarząd PL":"Geschäftsführung PL","Centrala DE":"Zentrale DE","Dostawca / Agencja":"Lieferant / Agentur","Uczestnicy":"Teilnehmer","np. Janusz Rodzki, Marcus Garthe":"z. B. Janusz Rodzki, Marcus Garthe","Ustalenia i notatki":"Vereinbarungen und Notizen","Główne punkty rozmowy...":"Wichtigste Gesprächspunkte...","Kluczowa decyzja / Akcja do wykonania":"Schlüsselentscheidung / Maßnahme","Możesz ją potem 1 kliknięciem wysłać do Aktionsplanu":"Kann mit 1 Klick in den Aktionsplan übernommen werden","Edytuj wskaźniki KPI działu":"Abteilungs-KPIs bearbeiten","OTD - Terminowość dostaw (%)":"OTD - Liefertermintreue (%)","Cel OTD (%)":"OTD-Ziel (%)","Reklamacje logistyczne (szt.)":"Logistikreklamationen (Stk.)","Koszt reklamacji (PLN)":"Reklamationskosten (PLN)","Saldo opakowań KLT u klientów (szt.)":"KLT-Behältersaldo bei Kunden (Stk.)","Miesiąc raportu":"Berichtsmonat","np. Grudzień 2026":"z. B. Dezember 2026","Wdrożenie SAP S/4HANA & GTS":"Einführung SAP S/4HANA & GTS","Migracja procesów logistycznych i celnych na S/4HANA":"Migration der Logistik- und Zollprozesse auf S/4HANA","Obieg Opakowań Zwrotnych (KLT)":"Mehrwegverpackungskreislauf (KLT)","Kontrola sald u klientów, palety i cykl mycia Comepack":"Saldenkontrolle bei Kunden, Paletten und Comepack-Waschzyklus","Polityka Celna, AEOF i LLE":"Zollpolitik, AEOF und LLE","Zezwolenia celne, pochodzenie towarów i audyty":"Zollbewilligungen, Warenursprung und Audits","Operacje Magazynowe i Zespół":"Lagerbetrieb und Team","Inwentaryzacja, szkolenia, procedury i reklamacje":"Inventur, Schulungen, Prozesse und Reklamationen","Kierownik Logistyki i Polityki Celnej":"Leiter Logistik und Zollpolitik","Specjalista ds. Logistyki i Opakowań":"Spezialist für Logistik und Verpackungen","Specjalista ds. Celnych / GTS":"Zollspezialist / GTS","Specjalista ds. Logistyki":"Logistikspezialist","Specjalista ds. Transportu i Cła":"Spezialist für Transport und Zoll","Koordynator Magazynu i Wysyłek":"Koordinator Lager und Versand","Młodszy Specjalista Logistyki":"Junior-Logistikspezialist","MPK 4100":"KSt 4100","MPK 4120":"KSt 4120","MPK 4150":"KSt 4150","MPK 4900":"KSt 4900","Dział Logistyki (Operacje)":"Abteilung Logistik (Betrieb)","Polityka Celna i Eksport":"Zollpolitik und Export","Karta Firmowa / Delegacje":"Firmenkarte / Dienstreisen","Inwestycje CAPEX Magazyn":"CAPEX-Investitionen Lager","Koszty personelu":"Personalkosten","Wynagrodzenia i nadgodziny":"Gehälter und Überstunden","Premie i nagrody":"Prämien und Boni","Szkolenia, certyfikaty i rekrutacja":"Schulungen, Zertifikate und Recruiting","Delegacje i reprezentacja":"Dienstreisen und Repräsentation","Paliwo służbowe":"Dienstkraftstoff","Hotele, noclegi i bilety":"Hotels, Übernachtungen und Tickets","Kolacje biznesowe i upominki":"Geschäftsessen und Geschenke","Biuro i IT":"Büro und IT","Sprzęt IT, telefony i wyposażenie biura":"IT-Hardware, Telefone und Büroausstattung","Licencje oprogramowania (WinSAD / IT / AI)":"Softwarelizenzen (WinSAD / IT / KI)","Operacje logistyczne":"Logistikbetrieb","Transport, spedycja i ekspresy":"Transport, Spedition und Expressfahrten","Opakowania zwrotne KLT / palety / mycie":"Mehrwegverpackungen KLT / Paletten / Reinigung","Cło i doradztwo":"Zoll und Beratung","Agencje celne i doradztwo (Gerlach)":"Zollagenturen und Beratung (Gerlach)","Inwestycje (CAPEX)":"Investitionen (CAPEX)","Wózki, sprzęt magazynowy i wdrożenia":"Stapler, Lagerausrüstung und Einführungen","Doradztwo celne - abonament miesięczny":"Zollberatung - Monatspauschale","Hotel Münster + kolacja z centralą DE":"Hotel Münster + Abendessen mit Zentrale DE","Mycie i serwis pojemników KLT (partia 12)":"Reinigung und Service KLT-Behälter (Charge 12)","Paliwo służbowe - karta Orlen Flota":"Dienstkraftstoff - Orlen Flottenkarte","Premie kwartalne zespołu logistyki":"Quartalsprämien Logistikteam","Dział Kadr / Płace":"Personalabteilung / Lohnbuchhaltung","Upominki świąteczne dla partnerów i zespołu":"Weihnachtsgeschenke für Partner und Team","Audi Q3 40 TFSI Quattro (Służbowe)":"Audi Q3 40 TFSI Quattro (Dienstwagen)","VW Financial Services (Opiekun: Jan Kowalski)":"VW Financial Services (Betreuer: Jan Kowalski)","Orlen S5 - powrót z Poznania":"Orlen S5 - Rückfahrt aus Posen","Delegacja: Rydzyna - Wrocław (spotkanie spedycja)":"Dienstreise: Rydzyna - Breslau (Speditionstermin)","Myjnia ręczna + przygotowanie auta":"Handwäsche + Fahrzeugaufbereitung","Shell Leszno - wyjazd weekendowy":"Shell Leszno - Wochenendfahrt","Grudzień 2026":"Dezember 2026","Eksport poza UE":"Drittlandexport","Reklamacje":"Reklamationen","Certyfikat AEOF (Upoważniony Przedsiębiorca)":"AEOF-Zertifikat (Zugelassener Wirtschaftsbeteiligter)","Przegląd samooceny raz w roku":"Jährliche Überprüfung der Selbstbewertung","Deklaracje długoterminowe LLE 2027":"Langzeitlieferantenerklärungen LLE 2027","SAP GTS / Klienci UE":"SAP GTS / EU-Kunden","Wymaga wysyłki przed końcem roku":"Versand vor Jahresende erforderlich","Umowa na obsługę celną - Gerlach Poznań":"Zollabwicklungsvertrag - Gerlach Posen","Weryfikacja stawek na nowy rok":"Überprüfung der Tarife für das neue Jahr","Umowa spedycyjna (Raben / DHL)":"Speditionsvertrag (Raben / DHL)","Negocjacje korekty paliwowej":"Verhandlung des Treibstoffzuschlags","Status miesięczny z Zarządem PL":"Monatsstatus mit der Geschäftsführung PL","Omówiono przejęcie pełnej odpowiedzialności za dział Logistyki i Polityki Celnej, stan rekrutacji Specjalisty Celnego oraz budżet na Q1.":"Besprechung der vollständigen Übernahme der Abteilung Logistik und Zollpolitik, Stand der Rekrutierung des Zollspezialisten sowie Q1-Budget.","Przygotować finalną prognozę kosztów agencji celnej na Q1 2027":"Finale Kostenprognose der Zollagentur für Q1 2027 erstellen","Call operacyjny z Centralą DE (Telgte)":"Operativer Call mit der Zentrale DE (Telgte)","Ustalono priorytety dla migracji SAP S/4HANA oraz zamknięcia zaległych EVE z Niemiec.":"Prioritäten für die SAP S/4HANA-Migration und den Abschluss offener EVE aus Deutschland festgelegt.","Zweryfikować uprawnienia SAP GTS dla zespołu PL z działem IT DE":"SAP GTS-Berechtigungen für das PL-Team mit der IT DE abstimmen","Program Cenzartowicz":"Programm Cenzartowicz","PUESC":"PUESC","SAP GTS":"SAP GTS","Export poza UE":"Export außerhalb EU","Import spoza UE":"Import außerhalb EU","Intrastat":"Intrastat","Program Supply":"Programm Supply","Opakowania wielokrotnego użytku":"Mehrwegverpackungen","SAP R/3":"SAP R/3","SAP S/4HANA":"SAP S/4HANA","WNT (wewnątrzwspólnotowe nabycie towarów)":"WNT (Innergem. Erwerb)","WDT (wewnątrzwspólnotowe dostawy towarów)":"WDT (Innergem. Lieferung)","Zwroty towarów":"Warenretouren","Inwentaryzacja (dokumenty)":"Inventur (Dokumente)","Starszy Specjalista ds. Logistyki i Spraw Celnych":"Senior Spezialist für Logistik und Zoll","Specjalista ds. Logistyki i Spraw Celnych":"Spezialist für Logistik und Zoll","Referent ds. Logistyki":"Logistik-Sachbearbeiter","Zakres obowiązków":"Aufgabenbereich","Zarządzanie działem":"Abteilungsleitung","D3 Citrix / SAP Workflow":"D3 Citrix / SAP Workflow","Transport i spedycja (CMR)":"Transport und Spedition (CMR)","Przerób uszlachetniający (EX/OC)":"Aktive Veredelung (EX/OC)","Rejestry VAT / Art. 33a / TPR-C":"MwSt.-Register / Art. 33a / TPR-C","Kierownik logistyki":"Leiter Logistik","Edytuj dane pracownika":"Mitarbeiterdaten bearbeiten","Nazwisko i imię":"Nachname und Vorname","Oficjalne stanowisko":"Offizielle Position","Obszary krytyczne (strażnik kolizji)":"Kritische Bereiche (Kollisionswächter)","Zaznacz wszystkie":"Alle auswählen","Wyczyść":"Leeren","Usuń pracownika":"Mitarbeiter löschen","Zapisz pracownika":"Mitarbeiter speichern","Gotowe":"Fertig","Cały zespół (Tabela)":"Gesamtes Team (Tabelle)","Widok indywidualny (Rozmowa roczna)":"Einzelansicht (Jahresgespräch)","Kolumny":"Spalten","Zarządzanie kolumnami Matrycy Kompetencji":"Spaltenverwaltung der Kompetenzmatrix","Nowa kolumna / proces (PL)":"Neue Spalte / Prozess (PL)","Nazwa niemiecka (DE, opcjonalnie)":"Deutscher Name (DE, optional)","Domyślny poziom dla zespołu:":"Standardstufe für das Team:","0 (Brak)":"0 (Keine)","1 (Podstawy)":"1 (Grundlagen)","2 (Samodzielny)":"2 (Selbstständig)","4 (Nie dotyczy)":"4 (Entfällt)","+ Dodaj kolumnę":"+ Spalte hinzufügen","Aktualne kolumny w tabeli (zmień nazwę, kolejność lub usuń):":"Aktuelle Spalten in der Tabelle (umbenennen, sortieren oder löschen):","Edytuj pozycję zakresu obowiązków":"Aufgabenposition bearbeiten","Sekcja":"Bereich","LP / Numer punktu":"Pos. / Punktnummer","Czynność / Opis obowiązku":"Tätigkeit / Aufgabenbeschreibung","Osoba odpowiedzialna":"Verantwortliche Person","Zastępstwo":"Vertretung","Dodaj nowego pracownika":"Neuen Mitarbeiter hinzufügen","Dodaj nowy obszar krytyczny...":"Neuen kritischen Bereich hinzufügen...","+ Dodaj":"+ Hinzufügen","Priorytety: Wszystkie":"Prioritäten: Alle","Priorytety":"Prioritäten","Data rozmowy":"Gesprächsdatum","Zarchiwizuj rozmowę":"Gespräch archivieren","Archiwum rozmów":"Gesprächsarchiv","Bieżąca karta robocza":"Aktuelle Arbeitskarte","Data i czytelny podpis Pracownika":"Datum und leserliche Unterschrift des Mitarbeiters","Data i podpis Przełożonego":"Datum und Unterschrift des Vorgesetzten","Logo firmy na wydruku / PDF (prawy górny róg)":"Firmenlogo auf Ausdruck / PDF (oben rechts)","Wgraj logo (PNG / JPG / SVG)":"Logo hochladen (PNG / JPG / SVG)","Przywróć domyślne":"Standard wiederherstellen","Logo wydruku":"Drucklogo","Eksport Excel (.xlsx)":"Excel-Export (.xlsx)","Podsumowanie":"Zusammenfassung","Kolejność":"Reihenfolge","Kolejność zespołu":"Team-Reihenfolge","Kolejność pracowników w całej aplikacji":"Mitarbeiterreihenfolge in der gesamten App","Sortuj A → Z":"Sortieren A → Z","Sortuj Z → A":"Sortieren Z → A","Przeciągnij wiersz albo użyj strzałek góra / dół. Ten sam układ obowiązuje w Matrycy Kompetencji, Widoku indywidualnym, Zakresie obowiązków, Zespole i eksporcie Excel (.xlsx).":"Zeile ziehen oder Pfeiltasten nutzen. Dieselbe Reihenfolge gilt in der Kompetenzmatrix, Einzelansicht, im Aufgabenbereich, im Team und im Excel-Export (.xlsx)."};
 const TASK_TR = {"t_1":{"pl":{"aktion":"Szkolenie wstępne","stand":"Instruktaż ogólny nt. bezpieczeństwa i higieny pracy","massnahmen":"Wiedza nt. podstawowych przepisów bezpieczeństwa i higieny pracy","remark":""},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Allgemeine Arbeitssicherheitsunterweisung (BHP)","massnahmen":"Kenntnis der grundlegenden Arbeitsschutz- und Sicherheitsvorschriften","remark":""}},"t_2":{"pl":{"aktion":"Szkolenie wstępne","stand":"Instruktaż stanowiskowy nt. bezpieczeństwa i higieny pracy","massnahmen":"Wiedza nt. czynników środowiskowych miejsca pracy, ryzyka zawodowego, sposobów ochrony przed zagrożeniami i metod bezpiecznego wykonywania pracy","remark":""},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Arbeitsplatzbezogene Arbeitssicherheitsunterweisung (BHP)","massnahmen":"Kenntnis der Umweltfaktoren am Arbeitsplatz, Berufsrisiken, Schutzmaßnahmen vor Gefahren und Methoden für sicheres Arbeiten","remark":""}},"t_3":{"pl":{"aktion":"Szkolenie wstępne","stand":"Zapoznanie się z zasadami funkcjonowania firmy","massnahmen":"Wiedza nt. struktury organizacyjnej, zakresu obowiązków działów, współpracy ze związkami zawodowymi, regulaminu pracy, wynagradzania i ZFŚS","remark":""},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kennenlernen der Unternehmensgrundsätze","massnahmen":"Kenntnis der Organisationsstruktur, Abteilungsaufgaben, Zusammenarbeit mit Gewerkschaften, Arbeitsordnung, Vergütung und Sozialfonds (ZFŚS)","remark":""}},"t_4":{"pl":{"aktion":"Szkolenie wstępne","stand":"Kultura firmy","massnahmen":"","remark":"Start 09.03.26 / 09:30"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Unternehmenskultur","massnahmen":"","remark":"Start 09.03.26 / 09:30"}},"t_5":{"pl":{"aktion":"Szkolenie wstępne","stand":"Relacje z klientami, tematy związane z rynkiem","massnahmen":"","remark":"Start 26.02.26 / po południu"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kundenbeziehungen, Marktthemen","massnahmen":"","remark":"Start 26.02.26 / Nachmittag"}},"t_6":{"pl":{"aktion":"Szkolenie wstępne","stand":"RODO","massnahmen":"","remark":"Start 24.02.26 / 13:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Datenschutz (DSGVO / RODO)","massnahmen":"","remark":"Start 24.02.26 / 13:00"}},"t_7":{"pl":{"aktion":"Szkolenie wstępne","stand":"BW","massnahmen":"Obsługa BW, przygotowywanie raportów, pobieranie danych","remark":"Start 26.02.26 / 14:30"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"SAP BW","massnahmen":"Bedienung von SAP BW, Erstellung von Berichten, Datenexport","remark":"Start 26.02.26 / 14:30"}},"t_8":{"pl":{"aktion":"Szkolenie wstępne","stand":"Wynagrodzenia premiowane","massnahmen":"System premiowania, dodatek funkcyjny, nagrody","remark":"Start 05.03.26 / 13:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Prämienvergütung","massnahmen":"Prämiensystem, Funktionszulage, Auszeichnungen","remark":"Start 05.03.26 / 13:00"}},"t_9":{"pl":{"aktion":"Szkolenie wstępne","stand":"REFA i Usługi Obce","massnahmen":"Metodologia REFA i wykorzystanie norm czasu pracy w procesach magazynowych","remark":"Start 25.02.26 / 13:15"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"REFA und Fremdleistungen","massnahmen":"REFA-Methodik und Anwendung von Arbeitszeitnormen in Lagerprozessen","remark":"Start 25.02.26 / 13:15"}},"t_10":{"pl":{"aktion":"Szkolenie wstępne","stand":"Infrastruktura","massnahmen":"Akumulatorownia, układ tryskaczy, ogrzewanie, układ elektryczny i pneumatyczny","remark":"Start 11.03.26 / 12:30"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Infrastruktur","massnahmen":"Batterieladestation, Sprinkleranlage, Heizung, Elektro- und Druckluftsystem","remark":"Start 11.03.26 / 12:30"}},"t_11":{"pl":{"aktion":"Szkolenie wstępne","stand":"ISO","massnahmen":"","remark":"Start 18.03.26 / 12:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"ISO-Qualitätsmanagement","massnahmen":"","remark":"Start 18.03.26 / 12:00"}},"t_12":{"pl":{"aktion":"Szkolenie wstępne","stand":"Zakupy i procedury zakupowe","massnahmen":"Struktura działu zakupów, zakupy pośrednie i bezpośrednie","remark":"Start 25.02.26 / 11:30"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Einkauf und Einkaufsprozesse","massnahmen":"Struktur der Einkaufsabteilung, indirekter und direkter Einkauf","remark":"Start 25.02.26 / 11:30"}},"t_13":{"pl":{"aktion":"Szkolenie wstępne","stand":"Workflow i rozliczanie zaliczek","massnahmen":"Struktura firmy, ogólne tematy księgowe","remark":"Start 05.03.26 / 9:00 (przesunięcie)"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Workflow und Vorschussabrechnung","massnahmen":"Unternehmensstruktur, allgemeine Buchhaltungsthemen","remark":"Start 05.03.26 / 09:00 Verschiebung"}},"t_14":{"pl":{"aktion":"Szkolenie wstępne","stand":"Planowanie i budżety","massnahmen":"Omówienie podstawowych celów i zasad dotyczących procesu planowania i budżetowania oraz zakresu działań kierownika magazynu","remark":"Start 27.03.26 / 13:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Planung und Budgets","massnahmen":"Besprechung der Grundziele und Prinzipien des Planungs- und Budgetierungsprozesses sowie des Aufgabenbereichs des Lagerleiters","remark":"Start 27.03.26 / 13:00"}},"t_15":{"pl":{"aktion":"Szkolenie wstępne","stand":"Obsługa klientów","massnahmen":"Tematy związane z przekazywaniem zleceń, rodzaje wysyłek, rodzaje dokumentów, spedycja, rynek krajowy i eksportowy","remark":"Start 23.02.26 / 9:00, Start 04.03.26 / 9:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kundenbetreuung","massnahmen":"Auftragsübergabe, Versandarten, Dokumentarten, Spedition, Inlands- und Exportmarkt","remark":"Start 23.02.26 / 09:00, Start 04.03.26 / 09:00"}},"t_16":{"pl":{"aktion":"Szkolenie wstępne","stand":"Obsługa klientów","massnahmen":"Szkolenie sprzedażowe - obsługa rynków południowych","remark":"Start 04.03.26 / 14:30"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kundenbetreuung","massnahmen":"Vertriebsschulung - Betreuung der südlichen Märkte","remark":"Start 04.03.26 / 14:30"}},"t_17":{"pl":{"aktion":"Szkolenie wstępne","stand":"Obsługa klientów","massnahmen":"Szkolenie sprzedażowe - obsługa zleceń transportowych i kurierskich","remark":"Start 04.03.26 / 13:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kundenbetreuung","massnahmen":"Vertriebsschulung - Abwicklung von Transport- und Kurieraufträgen","remark":"Start 04.03.26 / 13:00"}},"t_18":{"pl":{"aktion":"Szkolenie wstępne","stand":"Obsługa klientów","massnahmen":"Szkolenie WH Okno","remark":"Start 05.03.26 / 11:30"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kundenbetreuung","massnahmen":"Schulung WH Okno","remark":"Start 05.03.26 / 11:30"}},"t_19":{"pl":{"aktion":"Szkolenie wstępne","stand":"Obsługa klientów","massnahmen":"Szkolenie sprzedażowe - trasy WH","remark":"Start 06.03.26 / 12:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kundenbetreuung","massnahmen":"Vertriebsschulung - WH-Touren","remark":"Start 06.03.26 / 12:00"}},"t_20":{"pl":{"aktion":"Szkolenie wstępne","stand":"Obsługa klientów","massnahmen":"Szkolenie sprzedażowe eksport","remark":"Start 06.03.26 / 09:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kundenbetreuung","massnahmen":"Vertriebsschulung Export","remark":"Start 06.03.26 / 09:00"}},"t_21":{"pl":{"aktion":"Szkolenie wstępne","stand":"Obsługa klientów","massnahmen":"Szkolenie sprzedażowe - Sklep Internetowy","remark":"Start 10.03.26 / 9:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kundenbetreuung","massnahmen":"Vertriebsschulung - Onlineshop","remark":"Start 10.03.26 / 09:00"}},"t_22":{"pl":{"aktion":"Szkolenie wstępne","stand":"Obsługa klientów","massnahmen":"KSeF - bardzo krótko, bardziej poglądowo","remark":"Start 10.03.26 / 11:30"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kundenbetreuung","massnahmen":"KSeF (E-Rechnung PL) - kurzer Überblick","remark":"Start 10.03.26 / 11:30"}},"t_23":{"pl":{"aktion":"Szkolenie wstępne","stand":"Obsługa klientów","massnahmen":"Procesy","remark":"Start 10.03.26 / 14:15"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Kundenbetreuung","massnahmen":"Prozesse","remark":"Start 10.03.26 / 14:15"}},"t_24":{"pl":{"aktion":"Szkolenie wstępne","stand":"Planowanie produkcji","massnahmen":"","remark":"Start 19.03.26 / 9:30"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Produktionsplanung","massnahmen":"","remark":"Start 19.03.26 / 09:30"}},"t_25":{"pl":{"aktion":"Szkolenie wstępne","stand":"Zaopatrzenie materiałowe","massnahmen":"Planowanie lakierni z Moniką Kusior-Galą zaplanowane najpierw na koniec marca / początek kwietnia","remark":"Start 19.03.26 / 11:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Materialdisposition","massnahmen":"Mit Monika Kusior-Gala: Lackierplanung wird zuerst Ende März / Anfang April geplant","remark":"Start 19.03.26 / 11:00"}},"t_26":{"pl":{"aktion":"Szkolenie wstępne","stand":"Magazyn handlowy","massnahmen":"Przyjęcia towaru","remark":"Wąskie gardło zasobów (brak dostępności)"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Handelslager","massnahmen":"Wareneingang","remark":"Kapazitätsengpass"}},"t_27":{"pl":{"aktion":"Szkolenie wstępne","stand":"Magazyn handlowy","massnahmen":"Wysyłki","remark":"Wąskie gardło zasobów (brak dostępności)"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Handelslager","massnahmen":"Warenausgang / Versand","remark":"Kapazitätsengpass"}},"t_28":{"pl":{"aktion":"Szkolenie wstępne","stand":"SAP","massnahmen":"","remark":"Wąskie gardło zasobów (brak dostępności)"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"SAP","massnahmen":"","remark":"Kapazitätsengpass"}},"t_29":{"pl":{"aktion":"Szkolenie wstępne","stand":"Monitoring","massnahmen":"Cel instalacji monitoringu, przeglądanie obrazu z kamer i pobieranie nagrań w celach dowodowych, ograniczenia RODO","remark":"Nie jest wymagane"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Videoüberwachung (Monitoring)","massnahmen":"Zweck der Kameraanlage, Einsicht und Export von Aufnahmen zu Beweiszwecken, DSGVO-Vorgaben","remark":"Nicht notwendig"}},"t_30":{"pl":{"aktion":"Szkolenie wstępne","stand":"Logistyka opakowań","massnahmen":"Obrót opakowaniami wielokrotnego użytku w grupie Winkhaus, konsygnacja u klientów, źródła pozyskiwania","remark":""},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Verpackungslogistik","massnahmen":"Mehrwegverpackungskreislauf in der Winkhaus Gruppe, Konsignation bei Kunden, Beschaffungsquellen","remark":""}},"t_31":{"pl":{"aktion":"Szkolenie wstępne","stand":"Szkolenie produktowe","massnahmen":"","remark":"Start 23.03.26/10:00, Start 27.03.26/10:00"},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Produktschulung","massnahmen":"","remark":"Start 23.03.26 / 10:00, Start 27.03.26 / 10:00"}},"t_32":{"pl":{"aktion":"Szkolenie wstępne","stand":"Eksport, Import","massnahmen":"Procedura tranzytu, przywozu, wywozu, miejsce uznane, plac manewrowy, wyznaczony obszar magazynu, odpowiedzialność, obowiązki i przywileje","remark":""},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Export, Import","massnahmen":"Versand-, Einfuhr- und Ausfuhrverfahren, zugelassener Warenort, Rangierplatz, ausgewiesener Lagerbereich, Verantwortlichkeiten, Pflichten und Privilegien","remark":""}},"t_33":{"pl":{"aktion":"Szkolenie wstępne","stand":"Logistyka dostaw towarów do zakładu w Rydzynie","massnahmen":"Odbiory z zakładów Winkhaus, dostawców trzecich, sposoby pozyskiwania informacji (krajowe, wspólnotowe, z krajów trzecich)","remark":""},"de":{"aktion":"Einarbeitung / Erstschulung","stand":"Beschaffungslogistik Werk Rydzyna","massnahmen":"Abholungen aus Winkhaus-Werken und von Drittlieferanten, Informationsbeschaffung (Inland, EU, Drittländer)","remark":""}},"t_34":{"pl":{"aktion":"Deklaracje dostawcy (LLE) - Idencom Germany GmbH","stand":"Otwarty e-mail","massnahmen":"Pani Asselmann występuje do dostawcy Idencom Germany GmbH o deklaracje LLE","remark":""},"de":{"aktion":"Lieferantenerklärungen - Idencom Germany GmbH","stand":"Offene E-Mail","massnahmen":"Frau Asselmann fordert vom Lieferanten Idencom Germany GmbH die LLEs","remark":""}},"t_35":{"pl":{"aktion":"Świadectwa przewozowe EUR.1 dla Ukrainy","stand":"Otwarty e-mail","massnahmen":"Artykuł 4931451: należy ponownie zweryfikować kalkulację pochodzenia","remark":""},"de":{"aktion":"EUR1-Warenverkehrsbescheinigungen für die Ukraine","stand":"Offene E-Mail","massnahmen":"Artikel 4931451: Die Kalkulation dazu muss noch einmal angeschaut werden","remark":""}},"t_36":{"pl":{"aktion":"Wydruk CMR w SAP dla Meiningen i Telgte","stand":"Test w SAP","massnahmen":"W czwartek zostanie przeprowadzony test w systemie","remark":""},"de":{"aktion":"SAP CMR Ausdruck in Meiningen und Telgte","stand":"Test in SAP","massnahmen":"Am Donnerstag wird der Systemtest durchgeführt","remark":""}},"t_37":{"pl":{"aktion":"SAP - brak dostępu do Zboxes (zarządzanie pojemnikami)","stand":"Otwarty e-mail","massnahmen":"Akceptacja dostępu do SAP Zboxes (zarządzanie pojemnikami)","remark":""},"de":{"aktion":"SAP Fehlender Zugriff Zboxes Behältermanagement","stand":"Offene E-Mail","massnahmen":"Freigabe für SAP Zboxes Behältermanagement","remark":""}},"t_38":{"pl":{"aktion":"SAP - funkcja Zboxes (zarządzanie pojemnikami)","stand":"Otwarty e-mail","massnahmen":"Skąd są zaciągane dane i gdzie można uzupełnić pola Logistyk, Opiekun, Przedstawiciel?","remark":"Justyna przyporządkowała brakujących klientów"},"de":{"aktion":"SAP Funktion Zboxes Behältermanagement","stand":"Offene E-Mail","massnahmen":"Woher werden die Daten gezogen bzw. wo können Logistiker, Betreuer und Vertreter gepflegt werden?","remark":"Justyna hat die fehlenden Kunden zugeordnet"}},"t_39":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"Python / AI","massnahmen":"Stworzenie tabeli przestawnej z dynamicznymi wykresami dla klientów z magazynem konsygnacyjnym","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"Python / AI","massnahmen":"Erstellung Pivot Tabelle mit dynamischen Diagrammen für Kunden mit Konsilager","remark":""}},"t_40":{"pl":{"aktion":"D3.winkhaus.net/home","stand":"2400: Błąd pobierania danych użytkownika LDAP (0202400)","massnahmen":"Sprawdzić, kto w logistyce ma dostęp do D3, napisać do pani Popovej o uprawnienia. KLE jest, brakuje LLE z GmbH","remark":""},"de":{"aktion":"D3.winkhaus.net/home","stand":"2400: Fehler beim Übernehmen der LDAP-Benutzerdaten (0202400)","massnahmen":"Prüfen, wer in der Logistik Zugriff auf D3 hat, an Frau Popova wegen Berechtigung schreiben. KLE liegt vor, LLE der GmbH fehlt","remark":""}},"t_41":{"pl":{"aktion":"D3.winkhaus.net/home","stand":"Umowy z klientami - ze względu na sankcje musimy wysłać informację odbiorcy i otrzymać odpowiedź w ciągu 2 tygodni","massnahmen":"Umowy z klientami - z powodu sankcji musimy otrzymać od klientów potwierdzenia importowe SAD w ciągu 2 tygodni","remark":""},"de":{"aktion":"D3.winkhaus.net/home","stand":"Kundenverträge: Aufgrund von Sanktionen müssen wir den Empfänger informieren und innerhalb von 2 Wochen eine Rückmeldung erhalten","massnahmen":"Kundenverträge, aufgrund von Sanktionen müssen wir von den Kunden die SAD-Import-Berichte innerhalb von 2 Wochen eine Antwort erhalten","remark":""}},"t_42":{"pl":{"aktion":"LLE - długoterminowa deklaracja dostawcy","stand":"","massnahmen":"Kiedy otrzymamy deklaracje LLE od dostawców WH GmbH? Wielu klientów już pytało","remark":""},"de":{"aktion":"LLE-Langzeitlieferantenerklärung","stand":"","massnahmen":"Wann erhalten wir die LLE-Langzeitlieferantenerklärung von den Lieferanten der WH GmbH? Mehrere Kunden haben bereits nachgefragt","remark":""}},"t_43":{"pl":{"aktion":"Potwierdzenia dostaw wewnątrzwspólnotowych (UPS i Raben)","stand":"P-220-0003-02 Wdrożenie przewoźników KEP Raben / DHL","massnahmen":"DHL Freight CZ jest następcą PPL (jeszcze niepodłączony). Raben od 01.01.2025 jest przewoźnikiem dla Polski. Integracja DHL Freight CZ i Raben","remark":"Ze względu na wdrożenie SAP S/4HANA wszystkie projekty są wstrzymane"},"de":{"aktion":"Bestätigungen der Innergemeinschaftlichen Lieferungen von UPS und Raben","stand":"P-220-0003-02 Rollout KEP Carrier Raben DHL","massnahmen":"DHL Freight CZ ist Nachfolger von PPL (noch nicht angebunden). Raben seit 01.01.2025 Carrier für Polen. Installation Carrier Freight CZ und Raben","remark":"Aufgrund der Einführung von SAP S/4HANA sind alle Projekte gestoppt"}},"t_44":{"pl":{"aktion":"Potrzebny przycisk 'Wystaw tylko negatywne LLE'","stand":"Wystawienie wyłącznie pozytywnych KLE niemożliwe / zgłoszono w IT przycisk dla negatywnych KLE","massnahmen":"Gdy brakuje umowy handlowej, artykuł nie jest ujmowany. E-mail do Anny Popovej: potrzebny przycisk 'Wystaw tylko negatywne LLE'","remark":"Wyjaśniane w podprojekcie GTS KLE (14.01.26)"},"de":{"aktion":"Button 'Nur negative LLE' benötigt","stand":"Nur positive KLE Ausstellung nicht möglich / nur negative KLE Ausstellung bei IT beantragt","massnahmen":"Fehlt ein Abkommen, wird der Artikel nicht aufgeführt. E-Mail an Anna Popova: Button 'Nur negative LLE ausstellen' benötigt","remark":"Wird im GTS-Teilprojekt KLE geklärt 14.01.26"}},"t_45":{"pl":{"aktion":"Towary magazynowe z takim samym nr art. w WH Münster i WH PL - kalkulacja preferencji","stand":"Konfigurowane artykuły Münster - konwersja numeru artykułu z Münster w Polsce","massnahmen":"Czy zachować indeks z Münster, aby nie utracić kalkulacji preferencyjnej? Odpowiedź: towary magazynowe mają te same numery w WH Münster i WH PL","remark":"Wewnętrzna decyzja WH PL"},"de":{"aktion":"Lagerhaltige Ware die gleiche SN bei WH Münster und WH PL haben, Präferenzkalkulation","stand":"Konfigurierte Artikel Münster - Umwandlung der Artikelnummer aus Münster in Polen","massnahmen":"Artikelanlage aus Münster beibehalten damit Präferenzkalkulation nicht verloren geht? Antwort: Lagerhaltige Waren haben gleiche Artikelnummern in WH Münster und WH PL","remark":"Interne Entscheidung WH PL"}},"t_46":{"pl":{"aktion":"Pozwolenie Upoważnionego Eksportera (EA) - zmiana nazwy firmy","stand":"Pozwolenie EA - sprawdzić aktualność listy krajów dla upoważnionego eksportera","massnahmen":"Odpowiedź: lista krajów pochodziła z listopada 2014 r. W związku ze zmianą nazwy firmy czekamy na nowe pozwolenie.","remark":""},"de":{"aktion":"Bewilligung EA - Umfirmierung","stand":"Bewilligung EA - Aktualität der Länder für den ermächtigten Ausführer prüfen","massnahmen":"Antwort: Die Länder waren auf dem Stand vom November 2014. Aufgrund der Umfirmierung warten wir auf eine neue Bewilligung.","remark":""}},"t_47":{"pl":{"aktion":"SAP SQ00 - dostęp dla pracowników","stand":"Transakcja SD_Shipment_HF / SQ00 ZIMP wejście - ZPLO wyjście DE - KEP","massnahmen":"Wyjaśnienie dostępu dla sprzedaży w Telgte oraz Stephana Brunsa","remark":""},"de":{"aktion":"SAP SQ00 - Zugriff für MA","stand":"Transaktion SD_Shipment_HF / SQ00 ZIMP Eingang - ZPLO Ausgang DE - KEP","massnahmen":"Klärung des Zugriffs für den Vertrieb Telgte + Stephan Bruns","remark":""}},"t_48":{"pl":{"aktion":"Szkolenie z kalkulacji preferencyjnej pochodzenia","stand":"Samol, Kuźnik, Lisowska, Zalesiński, Fórmanowski","massnahmen":"","remark":""},"de":{"aktion":"Schulung Präferenzkalkulation","stand":"Samol, Kuźnik, Lisowska, Zalesiński, Fórmanowski","massnahmen":"","remark":""}},"t_49":{"pl":{"aktion":"Wytyczne dot. uprawnień dostępu PL","stand":"","massnahmen":"Przedstawione przez pana Fórmanowskiego","remark":""},"de":{"aktion":"Richtlinie Zutrittsberechtigung PL","stand":"","massnahmen":"Von Herrn Fórmanowski vorgestellt","remark":""}},"t_50":{"pl":{"aktion":"Instrukcje robocze - kontrola eksportu","stand":"Wszystkie instrukcje robocze z zakresu kontroli eksportu zostaną dostosowane do niemieckich i przetłumaczone na PL i DE","massnahmen":"Najpierw w DE, potem w PL / Instrukcje czekają na publikację na platformie OTRIS po aktualizacji nazwy firmy","remark":""},"de":{"aktion":"Arbeitsanweisungen Exportkontrolle","stand":"Alle Arbeitsanweisungen zum Thema Exportkontrolle werden den deutschen Arbeitsanweisungen angepasst und in PL und DE übersetzt","massnahmen":"Zuerst in DE - dann in PL / Anweisungen warten auf Veröffentlichung auf OTRIS-Plattform nach Aktualisierung des Firmennamens","remark":""}},"t_51":{"pl":{"aktion":"Zmiana nazwy firmy (Umfirmierung) WH Polska","stand":"Nowe pozwolenia, AEO / Odpowiedź: wszystkie wnioski zostały złożone","massnahmen":"Wnioski zostały złożone. Czekamy na decyzję urzędów.","remark":""},"de":{"aktion":"Umfirmierung WH Polska","stand":"Neue Bewilligungen, AEO / Antwort: Alle Anträge wurden eingereicht.","massnahmen":"Anträge eingereicht. Warten auf Rückmeldung der Behörden.","remark":""}},"t_52":{"pl":{"aktion":"D3.winkhaus.net/home","stand":"","massnahmen":"Nowa zakładka w D.3 do archiwizacji oświadczeń o sankcjach wobec Rosji + potwierdzeń importowych","remark":"Nowa pozycja"},"de":{"aktion":"D3.winkhaus.net/home","stand":"","massnahmen":"D.3 neuer Reiter für Ablage Erklärung zu Russlandsanktionen + Einfuhrbestätigung","remark":"Neue Position"}},"t_53":{"pl":{"aktion":"D3.winkhaus.net/home","stand":"","massnahmen":"Zakładka w D.3 - zestawienie informacji o kliencie (bezpieczna firma?)","remark":"Nowa pozycja"},"de":{"aktion":"D3.winkhaus.net/home","stand":"","massnahmen":"D.3 Reiter Zusammenstellung Kundeninformation sichere Firma?","remark":"Neue Position"}},"t_54":{"pl":{"aktion":"Wózek boczny do profili 6 m","stand":"Zebranie ofert","massnahmen":"Wózek do dłużycy - Hubtex vs Combilift. Podsumowanie wysłane mailem","remark":""},"de":{"aktion":"Seitenstapler für 6m Profile","stand":"Angebote einholen","massnahmen":"Langgutstapler - Hubtex vs. Combilift. Zusammenfassung per E-Mail","remark":""}},"t_55":{"pl":{"aktion":"Pojemniki KLT z All Windows z przyklejonymi naklejkami","stand":"","massnahmen":"Z firmy All Windows wróciły opakowania - skrzynki KLT obklejone kolorowymi naklejkami, których nie da się usunąć ręcznie.","remark":""},"de":{"aktion":"KLTs von All Windows mit befestigten Aufklebern","stand":"","massnahmen":"Von der Firma All Windows kamen KLT-Behälter mit bunten Aufklebern zurück. Diese Aufkleber lassen sich leider nicht manuell entfernen.","remark":""}},"t_56":{"pl":{"aktion":"Zarządzanie pojemnikami - brak przypisania opiekuna w logistyce","stand":"","massnahmen":"Klienci bez przypisania w polu Logistyka muszą zostać przyporządkowani","remark":""},"de":{"aktion":"Behältermanagement fehlende Kunden-Zuständigkeit in der Logistik","stand":"","massnahmen":"Kunden ohne Zuordnung im Feld Logistik müssen zugeordnet werden","remark":""}},"t_57":{"pl":{"aktion":"Dostęp do systemu SUPPLY","stand":"","massnahmen":"Utworzyć login i hasło dostępu do Supply dla: Piotr Szuchmilski-Biskupski","remark":""},"de":{"aktion":"Zugriff zu SUPPLY","stand":"","massnahmen":"Login und Passwort für den Zugang zu Supply anlegen für: Piotr Szuchmilski-Biskupski","remark":""}},"t_58":{"pl":{"aktion":"Tymczasowe usunięcie oświadczeń preferencyjnych z naszych faktur","stand":"","massnahmen":"Informujemy, że od zaraz nie umieszczamy oświadczeń preferencyjnych na naszych fakturach.","remark":""},"de":{"aktion":"Vorübergehende Entfernung der Präferenzaussagen von unseren Rechnungen","stand":"","massnahmen":"Wir möchten Sie darüber informieren, dass wir ab sofort keine Präferenzaussagen mehr auf unseren Rechnungen ausweisen.","remark":""}},"t_59":{"pl":{"aktion":"Wydruk CMR w SAP dla Meiningen i Telgte","stand":"","massnahmen":"Przygotować prezentację oraz instrukcję roboczą dla WH Meiningen i WH Telgte","remark":""},"de":{"aktion":"SAP CMR Ausdruck in Meiningen und Telgte","stand":"","massnahmen":"Präsentation für WH Meiningen und WH Telgte vorbereiten, Arbeitsanweisung","remark":""}},"t_60":{"pl":{"aktion":"Zarządzanie pojemnikami - lista kontaktów klientów","stand":"","massnahmen":"Baza adresowa musi zostać zaktualizowana","remark":""},"de":{"aktion":"Behältermanagement Liste der Kundenkontakt","stand":"","massnahmen":"Adressdatenbank muss aktualisiert werden","remark":""}},"t_61":{"pl":{"aktion":"Dostęp do SAP BW","stand":"Pan Janusz Rodzki musi zatwierdzić dostęp","massnahmen":"Dostęp do SAP BW w intranecie. Przejąć 1:1 rolę i uprawnienia pana Fórmanowskiego","remark":""},"de":{"aktion":"Zugriff zu SAP BW","stand":"Herr Janusz Rodzki muss es freigeben","massnahmen":"Zugriff zu SAP BW in Intranet. Rolle / Zugriffsrechte von Herrn Fórmanowski 1 zu 1 übernehmen","remark":""}},"t_62":{"pl":{"aktion":"Obrót sprzedaży klientów PL 2024-2026","stand":"","massnahmen":"Zestawienie obrotów PL w Excelu per klient, per miesiąc za lata 2024-2026","remark":""},"de":{"aktion":"Umsatz PL Kunden Verkauf 2024-2026","stand":"","massnahmen":"Umsatz-Übersicht PL in Excel pro Kunde, pro Monat im Jahr 2024-2026","remark":""}},"t_63":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"Usługodawca Robert Müller w Recklinghausen","massnahmen":"Norbert Redemann - kierownik oddziału Robert Müller Recklinghausen","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"Dienstleister Robert Müller in Recklinghausen","massnahmen":"Norbert Redemann - Niederlassungsleiter Robert Müller Recklinghausen","remark":""}},"t_64":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"WH Telgte","massnahmen":"Logistyka wewnętrzna, procesy, zarządzanie opakowaniami","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"WH Telgte","massnahmen":"Interne Logistik, Prozesse, Packmittel-Verwaltung","remark":""}},"t_65":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"WH Telgte","massnahmen":"Dyspozycja, wewnętrzne przeksięgowania","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"WH Telgte","massnahmen":"Dispo, interne Umbuchungen","remark":""}},"t_66":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"WH Telgte","massnahmen":"Zakupy Centralne","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"WH Telgte","massnahmen":"Zentral Einkauf","remark":""}},"t_67":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"Comepack","massnahmen":"Anette wyśle zestawienie z Comepack za 2024/2025 i 01.2026 z informacją, od jakich klientów zostały zakupione duże KLT","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"Comepack","massnahmen":"Anette sendet mir eine Übersicht von Comepack für 2024/2025 und 01.2026 von welchen Kunden sind die große KLTs gekauft worden","remark":""}},"t_68":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"Europalety","massnahmen":"Jaki jest obecny stan sald u klientów w Polsce?","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"Europaletten","massnahmen":"Wie ist der Stand bei den polnischen Kunden?","remark":""}},"t_69":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"Palety stalowo-drewniane 2400","massnahmen":"Problemy z dostępnością - kto dostarcza je do naszego zakładu?","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"Stahl-Holz-Paletten 2400","massnahmen":"Verfügbarkeitsprobleme, von wem werden sie bei uns angeliefert?","remark":""}},"t_70":{"pl":{"aktion":"Magazyn handlowy","stand":"Wdrożenie procesu","massnahmen":"Rejestracja dostaw przez dział Logistyki","remark":""},"de":{"aktion":"Handelslager","stand":"Prozesseinführung","massnahmen":"Lieferungsregistrierung durch die Logistikabteilung","remark":""}},"t_71":{"pl":{"aktion":"Optymalizacja procesu CMR","stand":"","massnahmen":"Zoptymalizowany proces tworzenia CMR w SAP - prośba o test na żywo","remark":""},"de":{"aktion":"CMR Prozess Optimierung","stand":"","massnahmen":"Optimierter Prozess zur CMR-Erstellung in SAP - Bitte um Live-Prüfung","remark":""}},"t_72":{"pl":{"aktion":"WH Ukraina","stand":"Reklamacje","massnahmen":"Sprawdzić rodzaj zgłaszanych reklamacji","remark":""},"de":{"aktion":"WH Ukraine","stand":"Reklamation","massnahmen":"Art der Reklamationen prüfen","remark":""}},"t_73":{"pl":{"aktion":"Proces złomowania","stand":"","massnahmen":"Kto przejmie ten proces - uzgodnić z Pawłem Korsakiem","remark":""},"de":{"aktion":"Verschrottungsprozess","stand":"","massnahmen":"Wer wird den Prozess übernehmen - mit Paweł Korsak abstimmen","remark":""}},"t_74":{"pl":{"aktion":"D3.winkhaus.net/home","stand":"M. Garthe odrzucił proponowane podkategorie","massnahmen":"Konfiguracja kategorii i podfolderów w D.3: 1. AEO, 2. Pozwolenia celne, 3. Gwarancje bankowe, 4. Pełnomocnictwa, 5. PUESC","remark":"Pan Garthe zdefiniował nowe grupy"},"de":{"aktion":"D3.winkhaus.net/home","stand":"M. Garthe hat die Unterkategorien abgelehnt","massnahmen":"D.3 Einrichtung Kategorien und Unterordner: 1. AEO, 2. Zollbewilligungen, 3. Bankbürgschaften, 4. Vollmachten, 5. PUESC","remark":"Es wurden von Herrn Garthe neue Gruppen definiert"}},"t_75":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"","massnahmen":"Magazyn używa błędnego numeru artykułu przy wysyłce do klienta (mieszanie kompletu KLT+pokrywa z oddzielnymi indeksami KLT i pokrywy).","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"","massnahmen":"Lager verwendet falsche Sachnummer beim Versand an Kunden. Es werden Sachnummern für Komplett KLT+Deckel oder separate KLT und Deckel verwendet.","remark":""}},"t_76":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"","massnahmen":"Duże KLT - po wewnętrznej zmianie pakowania miał powstać większy bufor, ale pojemniki są używane w produkcji wstępnej","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"","massnahmen":"Große KLTs - nach der internen Umstellung der Verpackung soll mehr Puffer werden, die Behälter werden aber für die Vorproduktion verwendet","remark":""}},"t_77":{"pl":{"aktion":"Szkolenie zewnętrzne","stand":"","massnahmen":"Zamówić kurs na Agenta Celnego","remark":""},"de":{"aktion":"Schulung extern","stand":"","massnahmen":"Kurs für den Zollagent bestellen","remark":""}},"t_78":{"pl":{"aktion":"Szkolenie zewnętrzne","stand":"","massnahmen":"Monitorować, czy przyjdzie potwierdzenie kursu mailem","remark":""},"de":{"aktion":"Schulung extern","stand":"","massnahmen":"Überwachen, ob die Kursbestätigung per Email kommt","remark":""}},"t_79":{"pl":{"aktion":"Pieczątka firmowa","stand":"Odpowiedzialność: kto wystawia i kto podpisuje fakturę w imieniu wystawcy","massnahmen":"Sprawdzić, czy pieczątka jest potrzebna również dla Meiningen","remark":""},"de":{"aktion":"Firmen-Stempel","stand":"Verantwortung: wer erstellt und wer unterschreibt die Rechnung im Namen von Aussteller","massnahmen":"Prüfen, ob auch ein Stempel für Meiningen benötigt wird","remark":""}},"t_80":{"pl":{"aktion":"Weryfikacja świadectwa pochodzenia nr PL/MF/AU 0113734 z 14.08.2025","stand":"Faktura nr 1007696580 z 14 sierpnia 2025","massnahmen":"E-mail z pt. 24.04.2026 07:52","remark":"Wszystkie wymagane dokumenty zostały przekazane do Urzędu Celnego"},"de":{"aktion":"Überprüfung des Ursprungszeugnisses Nr. PL/MF/AU 0113734 vom 14. August 2025","stand":"Rechnung Nr. 1007696580 vom 14. August 2025","massnahmen":"E-Mail vom Fr. 24.04.2026 07:52","remark":"Alle notwendigen Unterlagen wurden dem Zollamt zur Verfügung gestellt"}},"t_81":{"pl":{"aktion":"Nowy hiszpański wymóg prawny - Documento de Control Administrativo (DCA)","stand":"Sporadyczne transporty do Hiszpanii","massnahmen":"Te transporty są realizowane przez Rhenus w Dortmundzie","remark":""},"de":{"aktion":"Neue spanische gesetzliche Vorschrift zum Documento de Control Administrativo (DCA)","stand":"Sporadische Fahrten nach Spanien","massnahmen":"Diese Transporte sind über Rhenus in Dortmund durchgeführt","remark":""}},"t_82":{"pl":{"aktion":"SAP S/4HANA","stand":"UA As Is Processes.xlsx","massnahmen":"Odnośnie wdrożenia SAP S/4HANA na Ukrainie istnieje oddzielny dokument Excel z procesami i osobami","remark":""},"de":{"aktion":"SAP S/4HANA","stand":"UA As Is Processes.xlsx","massnahmen":"Zur Einführung von SAP S/4HANA in der Ukraine existiert ein separates Excel-Dokument mit Prozessen und Verantwortlichen","remark":""}},"t_83":{"pl":{"aktion":"Świadectwo Pochodzenia - Krajowa Izba Gospodarcza (KIG)","stand":"Zbigniew Sokołowski pełni funkcję Zastępcy Dyrektora Biura Legalizacji, Certyfikacji i Karnetów ATA w KIG","massnahmen":"Telefon: +48 22 630 97 17 (kom. 505 121 753), E-Mail: zsokolowski@kig.pl","remark":""},"de":{"aktion":"Ursprungszeugnis - Polnische Wirtschaftskammer (KIG)","stand":"Zbigniew Sokołowski ist stellv. Leiter des Büros für Legalisierung, Zertifizierung und Carnet ATA bei der KIG","massnahmen":"Telefon: +48 22 630 97 17 (Mobil: 505 121 753), E-Mail: zsokolowski@kig.pl","remark":""}},"t_84":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"2,5 palety pokryw do KLT 4321 z Wissler & Rademacher","massnahmen":"Uzgodnienie z panem Garthe dot. dalszego postępowania; po rozmowie z SF pokrywy mają zostać dostarczone do WH PL","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"2,5 Paletten Deckel für KLT 4321 von Wissler & Rademacher","massnahmen":"Rü mit Herrn Garthe, weitere Vorgehensweise... Rü von SF, Deckel soll bei WH PL angeliefert werden","remark":""}},"t_85":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"Metody pakowania Optimedia","massnahmen":"","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"Verpackungsmethoden Optimedia","massnahmen":"","remark":""}},"t_86":{"pl":{"aktion":"OTRIS Compliance PLM","stand":"Tłumaczenie na język polski","massnahmen":"PUB_Wytyczna kontroli eksportu Grupy Winkhaus_V1","remark":""},"de":{"aktion":"OTRIS Compliance PLM","stand":"Übersetzung auf PL","massnahmen":"PUB_Richtlinie Exportkontrolle Winkhaus Gruppe_V1","remark":""}},"t_87":{"pl":{"aktion":"Zarządzanie pojemnikami i opakowaniami","stand":"KLT 4321 bez pokryw","massnahmen":"Comepack zgłasza 6 000 szt. KLT bez pokryw. W WH PL w 2026 r. mieliśmy 5 aut bez pokryw (5 x 2904 = 14 520 szt.)","remark":""},"de":{"aktion":"Behältermanagement Verpackung","stand":"KLT 4321 ohne Deckel","massnahmen":"Comepack meldet 6.000 KLTs ohne Deckel. Wir WH PL hatten in 2026 5 LKWs ohne Deckel (5x2904=14.520 Stück)","remark":""}},"t_88":{"pl":{"aktion":"Faktury z błędnym NIP","stand":"Dostawcy PL/DE wystawiają faktury z błędnym numerem NIP","massnahmen":"Skontaktuję się z Zakupami Strategicznymi w celu wyjaśnienia tematu","remark":""},"de":{"aktion":"Rechnungen mit falschem NIP","stand":"Die Lieferanten PL/DE erstellen die Rechnungen mit falschem NIP","massnahmen":"Ich nehme Kontakt mit dem Strategischen Einkauf auf, um dies zu klären","remark":""}},"t_89":{"pl":{"aktion":"Brak opisu procesu w magazynie","stand":"Brakuje opisu procesu, kiedy i jak towar ma być przesuwany między magazynem handlowym a produkcyjnym","massnahmen":"","remark":""},"de":{"aktion":"Fehlende Prozessbeschreibung im Lager","stand":"Es fehlt eine Prozessbeschreibung, wann und wie Ware zwischen Handelslager und Produktionslager bewegt werden soll","massnahmen":"","remark":""}},"t_90":{"pl":{"aktion":"Faktury dostawców","stand":"Faktury z błędnym numerem VAT-UE (USt-IdNr.) od dostawców PL/DE","massnahmen":"E-mail do Zakupów Strategicznych WH Telgte z prośbą o wsparcie","remark":""},"de":{"aktion":"Lieferantenrechnungen","stand":"RE mit falsch angegebener USt-IdNr. - Lieferanten PL/DE","massnahmen":"E-Mail an WH Telgte Strategischen Einkauf mit der Bitte um Unterstützung","remark":""}},"t_91":{"pl":{"aktion":"Konto paletowe czerwiec 2026","stand":"Uzgodnienie salda - e-mail od Frederike Redemann / Robert-Müller Recklinghausen","massnahmen":"","remark":""},"de":{"aktion":"Palettenkonto Juni 2026","stand":"Kontoabgleich - E-Mail von Frederike Redemann / Robert-Müller Recklinghausen","massnahmen":"","remark":""}},"t_92":{"pl":{"aktion":"Cło - Intrastat","stand":"Kod QU w Intrastat jest niedozwolony","massnahmen":"E-mail do M. Garthe / S. Brunsa","remark":""},"de":{"aktion":"Zoll-Intrastat","stand":"QU-Code in Intrastat nicht zulässig","massnahmen":"E-Mail an M. Garthe / S. Bruns","remark":""}},"t_93":{"pl":{"aktion":"Cło - Świadectwo pochodzenia","stand":"Kto ma wystawiać świadectwo pochodzenia: Urząd Celny Leszno czy IHK NRW?","massnahmen":"E-mail do M. Garthe / S. Brunsa","remark":""},"de":{"aktion":"Zoll-Ursprungszeugnis","stand":"Wer soll das Ursprungszeugnis erstellen - Zollamt Leszno oder IHK NRW?","massnahmen":"E-Mail an M. Garthe / S. Bruns","remark":""}},"t_94":{"pl":{"aktion":"Cło - Kody taryfy celnej (CN)","stand":"Kod taryfy celnej CN","massnahmen":"Raz w roku trzeba sprawdzić nowe i stare kody taryfy celnej","remark":""},"de":{"aktion":"Zoll-Tarifnummer","stand":"Zolltarifnummer (CN-Code)","massnahmen":"Einmal jährlich müssen neue und alte Zolltarifnummern überprüft werden","remark":""}},"t_95":{"pl":{"aktion":"Cło - Kody taryfy celnej (CN)","stand":"www.wup.zoll.de","massnahmen":"Weryfikacja taryf celnych w portalu WUP Zoll","remark":""},"de":{"aktion":"Zoll-Tarifnummer","stand":"www.wup.zoll.de","massnahmen":"Überprüfung der Zolltarife im Portal WUP Zoll","remark":""}},"t_96":{"pl":{"aktion":"Cło - Kody taryfy celnej (CN)","stand":"","massnahmen":"Sprawdzanie w tabeli Excel / SAP, czy nasze kody taryfy celnej są ujęte w naszym upoważnieniu i pozwoleniu","remark":""},"de":{"aktion":"Zoll-Tarifnummer","stand":"","massnahmen":"Prüfen in Excel / SAP, ob unsere Zolltarifnummern in unserer Bewilligung / Genehmigung enthalten sind","remark":""}},"t_97":{"pl":{"aktion":"Problemy z dostawcami","stand":"Różne bieżące problemy z dostawcami","massnahmen":"Zestawienie z dyspozycji, z jakimi problemami mierzą się obecnie","remark":""},"de":{"aktion":"Lieferantenprobleme","stand":"Verschiedene Probleme mit den Lieferanten","massnahmen":"Aufstellung von Dispo, mit welchen Problemen kämpfen die gerade","remark":""}},"t_98":{"pl":{"aktion":"D3.winkhaus.net/home","stand":"Przygotować materiały szkoleniowe","massnahmen":"Jak prawidłowo zmieniać kategorię dokumentu w D.3","remark":""},"de":{"aktion":"D3.winkhaus.net/home","stand":"Schulungsunterlagen erstellen","massnahmen":"Wie man Kategorien in D.3 ändern darf","remark":""}},"t_99":{"pl":{"aktion":"SAP S/4HANA","stand":"Brakujące dane dostępowe na maila","massnahmen":"","remark":""},"de":{"aktion":"SAP S/4HANA","stand":"Fehlende Zugangsdaten per E-Mail","massnahmen":"","remark":""}},"t_100":{"pl":{"aktion":"SAP GTS - wystawianie LLE","stand":"Problemy z wystawianiem LLE w GTS","massnahmen":"Pan Abeck przedstawił ustawienia SAP - po dostosowaniu system znowu działa","remark":""},"de":{"aktion":"SAP GTS LLE Ausstellung","stand":"Probleme mit der Ausstellung in GTS LLE","massnahmen":"Herr Abeck hat die SAP-Einstellungen vorgestellt, nach der Anpassung funktioniert wieder","remark":""}},"t_101":{"pl":{"aktion":"Reklamacja klienta (KD)","stand":"Klient nr 200074814 - art. 1557290 FK 20/6-20 BIAŁY ZAWIAS SKRZYDŁA oraz 5003582 KLAMKA HP NEW YORK 0810 K T32 F4 SEC100","massnahmen":"Wada: uszkodzenia mechaniczne powłoki malarskiej spowodowane niewłaściwym pakowaniem. Przeprowadzić szkolenie pakowaczy","remark":""},"de":{"aktion":"Kundenreklamation","stand":"Kunde Nr. 200074814 - Art. 1557290 FK 20/6-20 weißes Flügelband sowie 5003582 Griff HP NEW YORK 0810 K T32 F4 SEC100","massnahmen":"Mangel: Mechanische Beschädigungen der Lackierung durch unsachgemäße Verpackung. Bitte Schulung für Verpacker durchführen","remark":""}},"t_102":{"pl":{"aktion":"Zwroty WH Austria","stand":"Konsultacja z Tanją z WH Austria","massnahmen":"","remark":""},"de":{"aktion":"WH AT Retouren","stand":"Rücksprache mit Tanja WH Österreich","massnahmen":"","remark":""}},"t_103":{"pl":{"aktion":"SAP S/4HANA","stand":"Wyjaśnienie z Andreasem Dieckmannem","massnahmen":"Rozmowa z działem IT od S/4HANA na temat wrzucania plików do D3 podpinanych do transportów - odesłanie do A. Dieckmanna","remark":""},"de":{"aktion":"SAP S/4HANA","stand":"Klärung mit Andreas Dieckmann","massnahmen":"Gespräch mit IT-Experten für S/4HANA zum Hochladen von Transport-Dokumenten in D3 - Verweis an A. Dieckmann","remark":""}},"t_104":{"pl":{"aktion":"WH Ukraina","stand":"Oświadczenie - osoba fizyczna","massnahmen":"Poprawienie dokumentu, brakuje odniesienia do rozporządzenia UE","remark":""},"de":{"aktion":"WH Ukraine","stand":"Erklärung Privatperson","massnahmen":"Dokument korrigieren, Hinweis auf die EU-Verordnung fehlt","remark":""}},"t_105":{"pl":{"aktion":"Cło - Świadectwo pochodzenia","stand":"Obowiązkowe szkolenie online eUZ w dniu 12.11.2026","massnahmen":"Pracownicy z WH PL mają wziąć udział w szkoleniu - pilnie potrzebna lista uczestników","remark":""},"de":{"aktion":"Zoll-Ursprungszeugnis","stand":"Verbindliche Online-Schulung eUZ am 12.11.2026","massnahmen":"MA aus WH PL sollen an der Schulung teilnehmen, eine Liste ist dringend notwendig","remark":""}},"t_106":{"pl":{"aktion":"SAP S/4HANA","stand":"Dostęp do GTS","massnahmen":"Konta użytkowników dla: LISOWSKAJ, SAMOLR, SZUCHMILSP, ZALESINSKS","remark":""},"de":{"aktion":"SAP S/4HANA","stand":"Zugang zu GTS","massnahmen":"Benutzer für LISOWSKAJ, SAMOLR, SZUCHMILSP, ZALESINSKS","remark":""}},"t_107":{"pl":{"aktion":"SoSafe","stand":"Przywrócenie hasła","massnahmen":"","remark":""},"de":{"aktion":"SoSafe","stand":"Passwort zurücksetzen","massnahmen":"","remark":""}},"t_108":{"pl":{"aktion":"Oświadczenia końcowego przeznaczenia (EVE)","stand":"Działanie monitorujące - oświadczenia końcowego przeznaczenia","massnahmen":"Koleżanki z Niemiec potrzebują wyjaśnienia - należy zweryfikować 3 fakturowania.","remark":""},"de":{"aktion":"Endverbleibserklärungen (EVE)","stand":"Monitoringmaßnahme Endverbleibserklärungen","massnahmen":"In diesem Fall benötigen die Kolleginnen aus Deutschland eine Klärung. 3 Fakturierungen sind zu prüfen.","remark":""}},"t_109":{"pl":{"aktion":"Inwentaryzacja 2026","stand":"Ostatnie dostawy - rynki w Europie Południowej","massnahmen":"","remark":""},"de":{"aktion":"Inventur 2026","stand":"Letzte Lieferungen - Märkte in Südeuropa","massnahmen":"","remark":""}}};
 
 function isDE() { return (typeof state !== 'undefined' && state && state.lang === 'de'); }
@@ -5544,7 +5570,7 @@ const MODULE_NAV = {
  { id: 'account', label: 'Zespół / Konto', ico: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>' }
  ],
  budget: [
- { id: 'dash', label: 'Pulpit', ico: '<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>' },
+  { id: 'dash', label: 'Pulpit', ico: '<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>' },
  { id: 'charts', label: 'Wykresy', ico: '<path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>' },
  { id: 'history', label: 'Faktury', ico: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>' },
  { id: 'mpk', label: 'MPK', ico: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>' },
@@ -5594,7 +5620,7 @@ function handleFab() {
  else if (st === 'kpi') openKpiModal();
  else if (st === 'duties') openDutyModal();
  else openEmpModal();
-  }
+ }
 }
 
 /* =========================================================
@@ -5618,6 +5644,10 @@ function matchTokens(text, query) {
  if (!q) return true;
  const hay = normText(text);
  return q.split(/\s+/).every(tok => hay.includes(tok));
+}
+
+function getOrderedTeamEmployees() {
+ return (state.employees || []).filter(e => !e.name.includes('Szuchmilski'));
 }
 
 function toggleMultiMenu(key, ev) {
@@ -5817,7 +5847,18 @@ function renderTaskMultiFiltersHTML() {
 
  const ownerCounts = {};
  state.tasks.forEach(t => { if (t.owner) ownerCounts[t.owner] = (ownerCounts[t.owner] || 0) + 1; });
- const allOwners = Object.keys(ownerCounts).sort((a,b) => a.localeCompare(b, 'pl'));
+ const teamOrderMap = new Map();
+ (state.employees || []).forEach((e, idx) => {
+   teamOrderMap.set(normText(e.name), idx);
+   const parts = e.name.trim().split(/\s+/);
+   if (parts.length >= 2) teamOrderMap.set(normText(`${parts.slice(1).join(' ')} ${parts[0]}`), idx);
+ });
+ const allOwners = Object.keys(ownerCounts).sort((a,b) => {
+   const ra = teamOrderMap.has(normText(a)) ? teamOrderMap.get(normText(a)) : 99999;
+   const rb = teamOrderMap.has(normText(b)) ? teamOrderMap.get(normText(b)) : 99999;
+   if (ra !== rb) return ra - rb;
+   return a.localeCompare(b, 'pl');
+ });
  const visOwners = allOwners.filter(o => matchTokens(o, uiMultiSearch.owner || ''));
 
  const dateCounts = {};
@@ -6119,17 +6160,21 @@ function renderTasksAccount() {
  <div class="card-title">${L('Zespół Działu Logistyki i Polityki Celnej', 'Team Logistik und Zollpolitik')} (${state.employees.length} ${L('osób', 'Personen')})</div>
  <div class="card-sub">${L('Dodawaj pracowników, edytuj stanowiska, obszary krytyczne lub usuwaj osoby z listy', 'Mitarbeiter hinzufügen, Positionen und kritische Bereiche bearbeiten oder entfernen')}</div>
  </div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+ <button class="btn btn-soft btn-sm" onclick="openEmpOrderModal()">${L('Kolejność zespołu', 'Team-Reihenfolge')}</button>
  <button class="btn btn-primary btn-sm" onclick="openEmpModal()">${L('+ Dodaj pracownika', '+ Mitarbeiter hinzufügen')}</button>
  </div>
+ </div>
  <div class="item-list">
- ${state.employees.map(e => {
+ ${state.employees.map((e, eIdx) => {
    const areas = Array.isArray(e.areas) ? e.areas : (e.area ? [e.area] : []);
    return `
  <div class="list-row" style="align-items:flex-start;">
  <div style="flex:1;min-width:220px;">
- <div style="font-weight:800;font-size:14px;">
- ${esc(e.name)}
- <span class="badge b-muted" style="margin-left:5px;">${esc(e.loc)}</span>
+ <div style="font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+ <span class="badge b-muted num">#${eIdx + 1}</span>
+ <span>${esc(e.name)}</span>
+ <span class="badge b-muted">${esc(e.loc)}</span>
  </div>
  <div class="card-sub" style="margin-top:2px;">${esc(trText(e.role))}</div>
  ${areas.length ? `<div class="ca-pills">${areas.map(a => `<span class="badge b-accent">${esc(trText(a))}</span>`).join('')}</div>` : `<div class="card-sub" style="margin-top:4px;font-style:italic;">${L('Brak przypisanych obszarów krytycznych', 'Keine kritischen Bereiche zugewiesen')}</div>`}
@@ -6137,7 +6182,9 @@ function renderTasksAccount() {
  ${L('Urlop', 'Urlaub')}: <strong class="num">${e.annual + e.carry} ${L('dni', 'Tage')}</strong> (${e.annual} + ${e.carry} ${L('zal.', 'Rest')})
  </div>
  </div>
- <div style="display:flex;gap:6px;align-items:center;">
+ <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+ <button type="button" class="btn btn-soft btn-sm" title="${L('Przesuń wyżej', 'Nach oben')}" onclick="moveEmployeeAtIdx(${eIdx}, -1)" ${eIdx===0?'disabled':''}>&uarr;</button>
+ <button type="button" class="btn btn-soft btn-sm" title="${L('Przesuń niżej', 'Nach unten')}" onclick="moveEmployeeAtIdx(${eIdx}, 1)" ${eIdx===state.employees.length-1?'disabled':''}>&darr;</button>
  <button class="btn btn-soft btn-sm" onclick="openEmpModal('${e.id}')">${L('Edytuj', 'Bearbeiten')}</button>
  <button class="btn btn-danger btn-sm" onclick="deleteEmpById('${e.id}')">${L('Usuń', 'Löschen')}</button>
  </div>
@@ -6648,7 +6695,7 @@ function renderExecModule() {
 
  if (tab === 'skills') {
  const cols = state.skillCols || DEFAULT_SKILL_COLUMNS;
- const teamEmps = state.employees.filter(e => !e.name.includes('Szuchmilski'));
+ const teamEmps = getOrderedTeamEmployees();
  const mode = state.skillViewMode || 'matrix';
  const bottlenecks = cols.filter(proc => {
    const applicable = teamEmps.filter(e => ((state.skills[e.id]||{})[proc] ?? 0) !== 4);
@@ -6863,13 +6910,15 @@ function renderExecModule() {
  <div class="card-head">
  <div>
  <div class="card-title">${L('Matryca Kompetencji i Zastępstw (Skill Matrix)', 'Kompetenz- und Vertretungsmatrix (Skill Matrix)')} (${cols.length})</div>
- <div class="card-sub">${L('Kliknij komórkę, aby zmienić poziom (0 -> 1 -> 2 -> 3 -> 4)', 'Zelle anklicken, um Stufe zu ändern (0 -> 1 -> 2 -> 3 -> 4)')}</div>
+ <div class="card-sub">${L('Kliknij komórkę (0-4) · Przeciągnij wiersz lub kolumnę (⋮⋮), aby zmienić kolejność', 'Zelle anklicken (0-4) · Zeile oder Spalte ziehen (⋮⋮), um Reihenfolge zu ändern')}</div>
  </div>
  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
  <div class="seg-bar">
  <button class="active" onclick="state.skillViewMode='matrix';saveState();renderAll()">${L('Cały zespół (Tabela)', 'Gesamtes Team (Tabelle)')}</button>
  <button onclick="state.skillViewMode='individual';saveState();renderAll()">${L('Widok indywidualny (Rozmowa roczna)', 'Einzelansicht (Jahresgespräch)')}</button>
  </div>
+ <button class="btn btn-ok btn-sm" onclick="exportSkillsExcel()" title="${L('Eksportuj całą matrycę kompetencji zespołu do pliku Excel (.xlsx)', 'Gesamte Kompetenzmatrix des Teams als Excel-Datei (.xlsx) exportieren')}">${L('Eksport Excel (.xlsx)', 'Excel-Export (.xlsx)')}</button>
+ <button class="btn btn-soft btn-sm" onclick="openEmpOrderModal()" title="${L('Ustaw kolejność pracowników we wszystkich zakładkach', 'Mitarbeiterreihenfolge in allen Tabs festlegen')}">${L('Kolejność', 'Reihenfolge')}</button>
  <button class="btn btn-soft btn-sm" onclick="openSkillColsModal()">${L('Kolumny (+/-)', 'Spalten (+/-)')}</button>
  <button class="btn btn-primary btn-sm" onclick="openEmpModal()">${L('+ Dodaj pracownika', '+ Mitarbeiter hinzufügen')}</button>
  </div>
@@ -6894,10 +6943,15 @@ function renderExecModule() {
  </thead>
  <tbody>
  ${teamEmps.map(e => `
- <tr>
- <td class="skill-sticky clickable" onclick="openEmpModal('${e.id}')" title="${L('Kliknij, aby edytować dane, stanowisko i obszary krytyczne', 'Anklicken, um Daten, Position und kritische Bereiche zu bearbeiten')}">
+ <tr class="emp-drag-row" data-emp-id="${esc(e.id)}" ondragover="onEmpRowDragOver(event)" ondragleave="onEmpRowDragLeave(event)" ondrop="onEmpRowDrop(event, '${esc(e.id)}')">
+ <td class="skill-sticky clickable" draggable="true" ondragstart="onEmpRowDragStart(event, '${esc(e.id)}')" ondragend="onEmpRowDragEnd(event)" onclick="openEmpModal('${esc(e.id)}')" title="${L('Przeciągnij wiersz (⋮⋮), aby zmienić kolejność · Kliknij, aby edytować', 'Zeile ziehen (⋮⋮) zum Sortieren · Anklicken zum Bearbeiten')}">
+ <div style="display:flex;align-items:flex-start;gap:5px;">
+ <span class="emp-row-grip">⋮⋮</span>
+ <div style="min-width:0;">
  <div style="font-weight:800;font-size:13px;line-height:1.25;">${esc(e.name)}</div>
  <div style="font-size:10px;font-weight:600;color:var(--muted);line-height:1.25;margin-top:2px;">${esc(trText(e.role || ''))}</div>
+ </div>
+ </div>
  </td>
  ${cols.map(proc => {
  const lvl = (state.skills[e.id] && state.skills[e.id][proc] !== undefined) ? state.skills[e.id][proc] : 0;
@@ -6915,7 +6969,7 @@ function renderExecModule() {
  const duties = state.duties || [];
  const df = state.dutyFilters || { section: 'all', person: 'all', noBackupOnly: false, q: '' };
  const sections = [...new Set(duties.map(d => d.section).filter(Boolean))];
- const personOpts = state.employees.filter(e => !e.name.includes('Szuchmilski')).map(e => e.name);
+ const personOpts = getOrderedTeamEmployees().map(e => e.name);
 
  const filtered = duties.filter(d => {
    if (df.section !== 'all' && d.section !== df.section) return false;
@@ -7075,7 +7129,7 @@ function renderExecModule() {
  ========================================================= */
 function openTaskModal(id = '') {
  document.getElementById('tProject').innerHTML = state.projects.map(p => `<option value="${p.id}">${esc(trText(p.name))}</option>`).join('');
- document.getElementById('ownerList').innerHTML = ['Szuchmilski-Biskupski Piotr', ...state.employees.map(e => e.name)].map(n => `<option value="${esc(n)}"></option>`).join('');
+ document.getElementById('ownerList').innerHTML = [...new Set((state.employees || []).map(e => e.name))].map(n => `<option value="${esc(n)}"></option>`).join('');
  document.getElementById('tId').value = id;
 
  if (id) {
@@ -7159,7 +7213,7 @@ function saveTask(e) {
  doneDate: document.getElementById('tDoneDate').value,
  progress: Number(document.getElementById('tProg').value) || 0,
  remark: remVal,
-  ...(Object.keys(prevI18n).length ? { i18n: prevI18n } : {})
+ ...(Object.keys(prevI18n).length ? { i18n: prevI18n } : {})
  };
  if (id) {
  const idx = state.tasks.findIndex(x => x.id === id);
@@ -7427,6 +7481,139 @@ function deleteCurrentEmp() {
  const id = document.getElementById('eId').value;
  if (id) deleteEmpById(id);
 }
+
+/* EMPLOYEE ORDER MANAGEMENT (ONE UNIFIED ORDER ACROSS ALL TABS) */
+let draggedEmpId = null;
+
+function openEmpOrderModal() {
+ const titleEl = document.getElementById('empOrderModalTitle');
+ const hintEl = document.getElementById('lblEmpOrderHint');
+ const azBtn = document.getElementById('btnSortEmpAZ');
+ const zaBtn = document.getElementById('btnSortEmpZA');
+ if (titleEl) titleEl.textContent = L('Kolejność pracowników w całej aplikacji', 'Mitarbeiterreihenfolge in der gesamten App');
+ if (hintEl) hintEl.textContent = L(
+   'Przeciągnij wiersz albo użyj strzałek góra / dół. Ten sam układ obowiązuje w Matrycy Kompetencji, Widoku indywidualnym, Zakresie obowiązków, Zespole i eksporcie Excel (.xlsx).',
+   'Zeile ziehen oder Pfeiltasten nutzen. Dieselbe Reihenfolge gilt in der Kompetenzmatrix, Einzelansicht, im Aufgabenbereich, im Team und im Excel-Export (.xlsx).'
+ );
+ if (azBtn) azBtn.textContent = L('Sortuj A → Z', 'Sortieren A → Z');
+ if (zaBtn) zaBtn.textContent = L('Sortuj Z → A', 'Sortieren Z → A');
+ renderEmpOrderList();
+ openModal('modalEmpOrder');
+}
+
+function renderEmpOrderList() {
+ const box = document.getElementById('empOrderList');
+ if (!box) return;
+ const emps = state.employees || [];
+ box.innerHTML = emps.map((e, idx) => {
+   const isMgr = e.name.includes('Szuchmilski');
+   return `<div class="list-row emp-order-item" draggable="true" ondragstart="onEmpRowDragStart(event, '${esc(e.id)}')" ondragover="onEmpOrderDragOver(event)" ondragleave="onEmpOrderDragLeave(event)" ondrop="onEmpOrderDrop(event, '${esc(e.id)}')" ondragend="onEmpRowDragEnd(event)" style="padding:8px 10px;gap:8px;align-items:center;">
+     <span class="num" style="font-weight:800;font-size:12px;width:44px;color:var(--muted);flex-shrink:0;" title="${L('Przeciągnij, aby zmienić kolejność', 'Ziehen zum Sortieren')}">⋮⋮ ${idx + 1}.</span>
+     <div style="flex:1;min-width:0;">
+       <div style="font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+         <span>${esc(e.name)}</span>
+         ${isMgr ? `<span class="badge b-muted">${L('Kierownik (poza matrycą)', 'Leitung (außerhalb Matrix)')}</span>` : ''}
+       </div>
+       <div class="card-sub" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(trText(e.role || ''))}</div>
+     </div>
+     <div style="display:flex;gap:4px;flex-shrink:0;">
+       <button type="button" class="btn btn-soft btn-sm" onclick="moveEmployeeAtIdx(${idx}, -1)" ${idx===0?'disabled':''} title="${L('Przesuń wyżej', 'Nach oben')}">&uarr;</button>
+       <button type="button" class="btn btn-soft btn-sm" onclick="moveEmployeeAtIdx(${idx}, 1)" ${idx===emps.length-1?'disabled':''} title="${L('Przesuń niżej', 'Nach unten')}">&darr;</button>
+     </div>
+   </div>`;
+ }).join('');
+}
+
+function moveEmployeeAtIdx(idx, dir) {
+ const emps = state.employees || [];
+ const target = idx + dir;
+ if (target < 0 || target >= emps.length) return;
+ const [moved] = emps.splice(idx, 1);
+ emps.splice(target, 0, moved);
+ state.employees = emps;
+ saveState();
+ if (document.getElementById('modalEmpOrder')?.classList.contains('open')) renderEmpOrderList();
+ renderAll();
+ showToast(L('Zmieniono kolejność pracowników', 'Mitarbeiterreihenfolge geändert'));
+}
+
+function reorderEmployeeById(fromId, targetId) {
+ if (!fromId || !targetId || fromId === targetId) return false;
+ const emps = state.employees || [];
+ const fromIdx = emps.findIndex(e => e.id === fromId);
+ const targetIdx = emps.findIndex(e => e.id === targetId);
+ if (fromIdx < 0 || targetIdx < 0 || fromIdx === targetIdx) return false;
+ const [moved] = emps.splice(fromIdx, 1);
+ emps.splice(targetIdx, 0, moved);
+ state.employees = emps;
+ saveState();
+ if (document.getElementById('modalEmpOrder')?.classList.contains('open')) renderEmpOrderList();
+ renderAll();
+ showToast(L('Zmieniono kolejność pracowników (zastosowano we wszystkich zakładkach)', 'Mitarbeiterreihenfolge geändert (in allen Tabs aktiv)'));
+ return true;
+}
+
+function sortEmployeesAlpha(dir) {
+ const emps = state.employees || [];
+ emps.sort((a, b) => dir * a.name.localeCompare(b.name, 'pl'));
+ state.employees = emps;
+ saveState();
+ if (document.getElementById('modalEmpOrder')?.classList.contains('open')) renderEmpOrderList();
+ renderAll();
+ showToast(dir > 0 ? L('Posortowano pracowników A → Z', 'Mitarbeiter sortiert A → Z') : L('Posortowano pracowników Z → A', 'Mitarbeiter sortiert Z → A'));
+}
+
+function onEmpRowDragStart(ev, empId) {
+ draggedEmpId = empId;
+ draggedSkillColIdx = null;
+ if (ev.dataTransfer) {
+   ev.dataTransfer.effectAllowed = 'move';
+   ev.dataTransfer.setData('text/plain', 'emp:' + empId);
+ }
+}
+function onEmpRowDragEnd() {
+ draggedEmpId = null;
+ document.querySelectorAll('.emp-drag-row.drag-over, .emp-order-item.drag-over').forEach(el => el.classList.remove('drag-over'));
+}
+function onEmpRowDragOver(ev) {
+ if (!draggedEmpId) return;
+ ev.preventDefault();
+ if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'move';
+ if (ev.currentTarget) ev.currentTarget.classList.add('drag-over');
+}
+function onEmpRowDragLeave(ev) {
+ if (ev.currentTarget && !ev.currentTarget.contains(ev.relatedTarget)) {
+   ev.currentTarget.classList.remove('drag-over');
+ }
+}
+function onEmpRowDrop(ev, targetId) {
+ if (!draggedEmpId) return;
+ ev.preventDefault();
+ if (ev.currentTarget) ev.currentTarget.classList.remove('drag-over');
+ const fromId = draggedEmpId;
+ draggedEmpId = null;
+ reorderEmployeeById(fromId, targetId);
+}
+function onEmpOrderDragOver(ev) {
+ if (!draggedEmpId) return;
+ ev.preventDefault();
+ if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'move';
+ if (ev.currentTarget) ev.currentTarget.classList.add('drag-over');
+}
+function onEmpOrderDragLeave(ev) {
+ if (ev.currentTarget && !ev.currentTarget.contains(ev.relatedTarget)) {
+   ev.currentTarget.classList.remove('drag-over');
+ }
+}
+function onEmpOrderDrop(ev, targetId) {
+ if (!draggedEmpId) return;
+ ev.preventDefault();
+ if (ev.currentTarget) ev.currentTarget.classList.remove('drag-over');
+ const fromId = draggedEmpId;
+ draggedEmpId = null;
+ reorderEmployeeById(fromId, targetId);
+}
+
 
 function syncGrossFromNet() {
  const n = parseFloat(document.getElementById('xNet').value) || 0;
@@ -7742,6 +7929,7 @@ function onSkillColDragStart(ev, idx) {
  }
 }
 function onSkillColDragOver(ev) {
+ if (draggedEmpId || draggedSkillColIdx === null) return;
  ev.preventDefault();
  if (ev.currentTarget) ev.currentTarget.classList.add('drag-over');
 }
@@ -7749,6 +7937,7 @@ function onSkillColDragLeave(ev) {
  if (ev.currentTarget) ev.currentTarget.classList.remove('drag-over');
 }
 function onSkillColDrop(ev, targetIdx) {
+ if (draggedEmpId) return;
  ev.preventDefault();
  if (ev.currentTarget) ev.currentTarget.classList.remove('drag-over');
  const fromIdx = draggedSkillColIdx !== null ? draggedSkillColIdx : Number(ev.dataTransfer ? ev.dataTransfer.getData('text/plain') : NaN);
@@ -7924,6 +8113,634 @@ function deleteCurrentDuty() {
  state.duties = (state.duties || []).filter(x => x.id !== id);
  saveState(); closeModal('modalDuty'); renderAll();
  showToast(L('Usunięto pozycję', 'Position gelöscht'));
+}
+
+/* PURE-JS OFFLINE XLSX GENERATOR (ZERO DEPENDENCIES, STORE ZIP) */
+const _XLSX_CRC_TBL = (() => {
+ const t = new Uint32Array(256);
+ for (let i = 0; i < 256; i++) {
+   let c = i;
+   for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+   t[i] = c >>> 0;
+ }
+ return t;
+})();
+
+function _xlsxCrc32(bytes) {
+ let c = 0xFFFFFFFF;
+ for (let i = 0; i < bytes.length; i++) c = _XLSX_CRC_TBL[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+ return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function _xlsxBuildZip(entries) {
+ const enc = new TextEncoder();
+ const now = new Date();
+ const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((Math.floor(now.getSeconds() / 2)) & 0x1F);
+ const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
+
+ const localParts = [];
+ const cdParts = [];
+ let offset = 0;
+
+ entries.forEach(entry => {
+   const nameBytes = enc.encode(entry.name);
+   const dataBytes = (entry.data instanceof Uint8Array) ? entry.data : enc.encode(String(entry.data));
+   const crc = _xlsxCrc32(dataBytes);
+   const size = dataBytes.length;
+
+   const lh = new Uint8Array(30 + nameBytes.length);
+   const lv = new DataView(lh.buffer);
+   lv.setUint32(0, 0x04034B50, true);
+   lv.setUint16(4, 20, true);
+   lv.setUint16(6, 0x0800, true);
+   lv.setUint16(8, 0, true);
+   lv.setUint16(10, dosTime, true);
+   lv.setUint16(12, dosDate, true);
+   lv.setUint32(14, crc, true);
+   lv.setUint32(18, size, true);
+   lv.setUint32(22, size, true);
+   lv.setUint16(26, nameBytes.length, true);
+   lv.setUint16(28, 0, true);
+   lh.set(nameBytes, 30);
+
+   localParts.push(lh, dataBytes);
+
+   const cd = new Uint8Array(46 + nameBytes.length);
+   const cv = new DataView(cd.buffer);
+   cv.setUint32(0, 0x02014B50, true);
+   cv.setUint16(4, 20, true);
+   cv.setUint16(6, 20, true);
+   cv.setUint16(8, 0x0800, true);
+   cv.setUint16(10, 0, true);
+   cv.setUint16(12, dosTime, true);
+   cv.setUint16(14, dosDate, true);
+   cv.setUint32(16, crc, true);
+   cv.setUint32(20, size, true);
+   cv.setUint32(24, size, true);
+   cv.setUint16(28, nameBytes.length, true);
+   cv.setUint16(30, 0, true);
+   cv.setUint16(32, 0, true);
+   cv.setUint16(34, 0, true);
+   cv.setUint16(36, 0, true);
+   cv.setUint32(38, 0, true);
+   cv.setUint32(42, offset, true);
+   cd.set(nameBytes, 46);
+
+   cdParts.push(cd);
+   offset += lh.length + size;
+ });
+
+ const cdSize = cdParts.reduce((s, p) => s + p.length, 0);
+ const eocd = new Uint8Array(22);
+ const ev = new DataView(eocd.buffer);
+ ev.setUint32(0, 0x06054B50, true);
+ ev.setUint16(4, 0, true);
+ ev.setUint16(6, 0, true);
+ ev.setUint16(8, entries.length, true);
+ ev.setUint16(10, entries.length, true);
+ ev.setUint32(12, cdSize, true);
+ ev.setUint32(16, offset, true);
+ ev.setUint16(20, 0, true);
+
+ const total = offset + cdSize + eocd.length;
+ const out = new Uint8Array(total);
+ let pos = 0;
+ localParts.forEach(p => { out.set(p, pos); pos += p.length; });
+ cdParts.forEach(p => { out.set(p, pos); pos += p.length; });
+ out.set(eocd, pos);
+ return new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+
+function _xlsxEsc(v) {
+ return String(v ?? '')
+   .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+   .replace(/&/g, '&amp;')
+   .replace(/</g, '&lt;')
+   .replace(/>/g, '&gt;')
+   .replace(/"/g, '&quot;');
+}
+
+function _xlsxCol(idx) {
+ let n = idx + 1;
+ let s = '';
+ while (n > 0) {
+   const r = (n - 1) % 26;
+   s = String.fromCharCode(65 + r) + s;
+   n = Math.floor((n - 1) / 26);
+ }
+ return s;
+}
+
+function _xlsxCellStr(ref, val, style) {
+ return `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${_xlsxEsc(val)}</t></is></c>`;
+}
+function _xlsxCellNum(ref, val, style) {
+ return `<c r="${ref}" s="${style}"><v>${Number(val)}</v></c>`;
+}
+function _xlsxCellFNum(ref, formula, cachedVal, style) {
+ return `<c r="${ref}" s="${style}"><f>${_xlsxEsc(formula)}</f><v>${Number(cachedVal)}</v></c>`;
+}
+function _xlsxCellFStr(ref, formula, cachedVal, style) {
+ return `<c r="${ref}" s="${style}" t="str"><f>${_xlsxEsc(formula)}</f><v>${_xlsxEsc(cachedVal)}</v></c>`;
+}
+
+function _xlsxEstimateLines(text, colWidth) {
+ const charsPerLine = Math.max(8, Math.floor(colWidth - 2));
+ const words = String(text || '').split(/\s+/).filter(Boolean);
+ if (!words.length) return 1;
+ let lines = 1;
+ let cur = 0;
+ words.forEach(w => {
+   if (w.length > charsPerLine) {
+     if (cur > 0) { lines++; cur = 0; }
+     lines += Math.floor((w.length - 1) / charsPerLine);
+     cur = w.length % charsPerLine || charsPerLine;
+   } else if (cur === 0) {
+     cur = w.length;
+   } else if (cur + 1 + w.length <= charsPerLine) {
+     cur += 1 + w.length;
+   } else {
+     lines++;
+     cur = w.length;
+   }
+ });
+ return lines;
+}
+
+function exportSkillsExcel() {
+ const cols = (Array.isArray(state.skillCols) && state.skillCols.length) ? state.skillCols : DEFAULT_SKILL_COLUMNS;
+ const teamEmps = getOrderedTeamEmployees();
+ if (!teamEmps.length) {
+   showToast(L('Brak pracowników do eksportu', 'Keine Mitarbeiter zum Exportieren'));
+   return;
+ }
+
+ const getColLbl = col => (isDE() && state.skillColDe && state.skillColDe[col]) ? state.skillColDe[col] : trText(col);
+ const getLvl = (empId, proc) => {
+   const raw = (state.skills && state.skills[empId] && state.skills[empId][proc] !== undefined) ? Number(state.skills[empId][proc]) : 0;
+   return (raw >= 0 && raw <= 4) ? Math.floor(raw) : 0;
+ };
+
+ const de = isDE();
+ const s1Name = de ? 'Kompetenzmatrix' : 'Matryca Kompetencji';
+ const s2Name = de ? 'Zusammenfassung' : 'Podsumowanie';
+ const naShort = de ? 'N/A' : 'N/D';
+ const statusOkTxt = 'OK';
+ const statusBadTxt = de ? 'Engpass' : 'Wąskie gardło';
+ const titleTxt = de
+   ? 'Kompetenz- und Vertretungsmatrix (Skill Matrix)'
+   : 'Matryca Kompetencji i Zastępstw (Skill Matrix)';
+ const subTxt = de
+   ? `Winkhaus Polska Sp. z o.o. | Stand: ${fmtDate(todayISO(0))} | Mitarbeiter: ${teamEmps.length} | Prozesse: ${cols.length}`
+   : `Winkhaus Polska Sp. z o.o. | Stan na: ${fmtDate(todayISO(0))} | Pracownicy: ${teamEmps.length} | Procesy: ${cols.length}`;
+
+ const colLabels = cols.map(getColLbl);
+ const procStats = cols.map((proc, cIdx) => {
+   const counts = [0, 0, 0, 0, 0];
+   const competentNames = [];
+   teamEmps.forEach(e => {
+     const lv = getLvl(e.id, proc);
+     counts[lv]++;
+     if (lv === 2 || lv === 3) competentNames.push(`${e.name} (${lv})`);
+   });
+   const applicable = teamEmps.length - counts[4];
+   const strong = counts[2] + counts[3];
+   const status = applicable === 0 ? naShort : (strong >= 2 ? statusOkTxt : statusBadTxt);
+   return { proc, label: colLabels[cIdx], counts, applicable, strong, status, competentNames };
+ });
+ const bottlenecks = procStats.filter(p => p.status === statusBadTxt);
+ const alertTxt = bottlenecks.length
+   ? (de
+       ? `Engpässe erkannt (<2 selbstständige Personen auf Stufe 2-3): ${bottlenecks.map(b => b.label).join(', ')}`
+       : `Wykryto wąskie gardła (mniej niż 2 samodzielne osoby na poziomie 2-3): ${bottlenecks.map(b => b.label).join(', ')}`)
+   : (de
+       ? 'Alle aktiven Prozesse verfügen über eine gesicherte Vertretung (mind. 2 Personen auf Stufe 2-3).'
+       : 'Wszystkie aktywne procesy mają zapewnione zastępstwo (min. 2 osoby na poziomie 2-3).');
+
+ // Build styles.xml (exact 0-based xf indices listed in comment)
+ // Styles:
+ //  0: default
+ //  1: Title banner (white 14pt bold on #1F4E78)
+ //  2: Subtitle banner (slate 9.5pt on #EEF4FB)
+ //  3: Alert danger (#991B1B bold on #FEE2E2, wrap)
+ //  4: Alert ok (#166534 bold on #DCFCE7, wrap)
+ //  5: Table header left (#FFFFFF bold on #1F4E78)
+ //  6: Table header center (#FFFFFF bold on #1F4E78, wrap)
+ //  7: Summary col header (#FFFFFF bold on #2F5597, wrap)
+ //  8: Employee name cell (bold left on white)
+ //  9: Employee role cell (muted 9pt wrap left on white)
+ // 10: Skill 0 (grey #F1F5F9 / #475569 bold center)
+ // 11: Skill 1 (amber #FEF3C7 / #B45309 bold center)
+ // 12: Skill 2 (blue #DBEAFE / #1D4ED8 bold center)
+ // 13: Skill 3 (green #DCFCE7 / #15803D bold center)
+ // 14: Skill 4 N/D (dashed #F8FAFC / #64748B italic center, custom numFmt 164)
+ // 15: Row summary count (bold center #EEF4FB)
+ // 16: Summary label left (bold #1E3A5F on #E2E8F0)
+ // 17: Summary number center (bold #1E3A5F on #F8FAFC)
+ // 18: Summary top-border number center (bold #1E3A5F on #E2E8F0)
+ // 19: Summary top-border label left (bold #1E3A5F on #E2E8F0)
+ // 20: Status OK (green #DCFCE7 / #166534 bold center)
+ // 21: Status bottleneck (red #FEE2E2 / #991B1B bold center)
+ // 22: Status N/D (grey #F1F5F9 / #64748B italic center)
+ // 23: Legend text left (regular wrap border)
+ // 24: Normal cell left wrap (Sheet 2 text)
+ // 25: Normal cell center (Sheet 2 counts)
+ // 26: Section caption bold (no border)
+ const naFmtCode = `0&quot; (${naShort})&quot;`;
+ const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="1">
+    <numFmt numFmtId="164" formatCode="${naFmtCode}"/>
+  </numFmts>
+  <fonts count="18">
+    <font><sz val="10"/><color rgb="FF1E293B"/><name val="Calibri"/></font>
+    <font><b/><sz val="14"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><sz val="9.5"/><color rgb="FF334155"/><name val="Calibri"/></font>
+    <font><b/><sz val="9.5"/><color rgb="FF991B1B"/><name val="Calibri"/></font>
+    <font><b/><sz val="9.5"/><color rgb="FF166534"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+    <font><sz val="9"/><color rgb="FF475569"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF475569"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FFB45309"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF1D4ED8"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF15803D"/><name val="Calibri"/></font>
+    <font><i/><sz val="9"/><color rgb="FF64748B"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF1E3A5F"/><name val="Calibri"/></font>
+    <font><sz val="9.5"/><color rgb="FF1E293B"/><name val="Calibri"/></font>
+    <font><b/><sz val="9.5"/><color rgb="FF166534"/><name val="Calibri"/></font>
+    <font><b/><sz val="9.5"/><color rgb="FF991B1B"/><name val="Calibri"/></font>
+    <font><i/><sz val="9.5"/><color rgb="FF64748B"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="13">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1F4E78"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFEEF4FB"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFDBEAFE"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF2F5597"/></patternFill></fill>
+  </fills>
+  <borders count="6">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/></border>
+    <border><left style="thin"><color rgb="FF94A3B8"/></left><right style="thin"><color rgb="FF94A3B8"/></right><top style="thin"><color rgb="FF94A3B8"/></top><bottom style="thin"><color rgb="FF94A3B8"/></bottom><diagonal/></border>
+    <border><left style="dashed"><color rgb="FF94A3B8"/></left><right style="dashed"><color rgb="FF94A3B8"/></right><top style="dashed"><color rgb="FF94A3B8"/></top><bottom style="dashed"><color rgb="FF94A3B8"/></bottom><diagonal/></border>
+    <border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="medium"><color rgb="FF1F4E78"/></bottom><diagonal/></border>
+    <border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="medium"><color rgb="FF1F4E78"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/></border>
+  </borders>
+  <cellStyleXfs count="1">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+  </cellStyleXfs>
+  <cellXfs count="27">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="12" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="6" fillId="10" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="7" fillId="10" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="8" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="9" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="10" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="11" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="12" fillId="9" borderId="3" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="13" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="13" fillId="11" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="13" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="13" fillId="11" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="13" fillId="11" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="15" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="16" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="17" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="14" fillId="10" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="14" fillId="10" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="14" fillId="10" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="13" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+  </cellXfs>
+  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+  <dxfs count="7">
+    <dxf><font><b/><color rgb="FF475569"/></font><fill><patternFill><bgColor rgb="FFF1F5F9"/></patternFill></fill></dxf>
+    <dxf><font><b/><color rgb="FFB45309"/></font><fill><patternFill><bgColor rgb="FFFEF3C7"/></patternFill></fill></dxf>
+    <dxf><font><b/><color rgb="FF1D4ED8"/></font><fill><patternFill><bgColor rgb="FFDBEAFE"/></patternFill></fill></dxf>
+    <dxf><font><b/><color rgb="FF15803D"/></font><fill><patternFill><bgColor rgb="FFDCFCE7"/></patternFill></fill></dxf>
+    <dxf><font><i/><color rgb="FF64748B"/></font><fill><patternFill><bgColor rgb="FFF8FAFC"/></patternFill></fill></dxf>
+    <dxf><font><b/><color rgb="FF166534"/></font><fill><patternFill><bgColor rgb="FFDCFCE7"/></patternFill></fill></dxf>
+    <dxf><font><b/><color rgb="FF991B1B"/></font><fill><patternFill><bgColor rgb="FFFEE2E2"/></patternFill></fill></dxf>
+  </dxfs>
+  <tableStyles count="0" defaultTableStyle="TableStyleMedium9" defaultPivotStyle="PivotStyleLight16"/>
+</styleSheet>`;
+
+ // ---------- SHEET 1: MATRYCA KOMPETENCJI ----------
+ const nCols = cols.length;
+ const nEmps = teamEmps.length;
+ const firstProcIdx = 2; // Col C
+ const lastProcIdx = firstProcIdx + nCols - 1;
+ const sumStartIdx = lastProcIdx + 1;
+ const totalColsS1 = sumStartIdx + 4; // +4 summary cols (3,2,1,0)
+ const lastColS1 = _xlsxCol(totalColsS1 - 1);
+ const firstProcCol = _xlsxCol(firstProcIdx);
+ const lastProcCol = _xlsxCol(lastProcIdx);
+
+ const s1Widths = [26, 36];
+ colLabels.forEach(lbl => {
+   const w = Math.min(24, Math.max(13, Math.ceil(Math.sqrt(Math.max(9, lbl.length)) * 3.05)));
+   s1Widths.push(w);
+ });
+ s1Widths.push(11, 13, 12, 10);
+
+ let maxHdrLines = 2;
+ colLabels.forEach((lbl, i) => {
+   const lns = _xlsxEstimateLines(lbl, s1Widths[firstProcIdx + i]);
+   if (lns > maxHdrLines) maxHdrLines = lns;
+ });
+ const hdrHeight = Math.max(40, Math.min(82, maxHdrLines * 14 + 10));
+ const totalS1Width = s1Widths.reduce((s, w) => s + w, 0);
+ const alertLines = _xlsxEstimateLines(alertTxt, Math.max(80, Math.round(totalS1Width * 0.92)));
+ const alertHeight = Math.max(24, Math.min(72, alertLines * 15 + 8));
+
+ const empStartRow = 6;
+ const empEndRow = empStartRow + nEmps - 1;
+ const s1Rows = [];
+
+ // Row 1: Title
+ s1Rows.push(`<row r="1" ht="30" customHeight="1">${_xlsxCellStr('A1', titleTxt, 1)}</row>`);
+ // Row 2: Subtitle
+ s1Rows.push(`<row r="2" ht="20" customHeight="1">${_xlsxCellStr('A2', subTxt, 2)}</row>`);
+ // Row 3: Bottleneck banner
+ s1Rows.push(`<row r="3" ht="${alertHeight}" customHeight="1">${_xlsxCellStr('A3', alertTxt, bottlenecks.length ? 3 : 4)}</row>`);
+ // Row 4: Spacer
+ s1Rows.push(`<row r="4" ht="8" customHeight="1"/>`);
+ // Row 5: Header
+ let r5 = _xlsxCellStr('A5', de ? 'Mitarbeiter' : 'Pracownik', 5) + _xlsxCellStr('B5', de ? 'Position' : 'Stanowisko', 5);
+ colLabels.forEach((lbl, idx) => { r5 += _xlsxCellStr(`${_xlsxCol(firstProcIdx + idx)}5`, lbl, 6); });
+ const sumHdrs = de
+   ? ['Experte (3)', 'Selbstst. (2)', 'Grundl. (1)', 'Keine (0)']
+   : ['Ekspert (3)', 'Samodzielny (2)', 'Podstawy (1)', 'Brak (0)'];
+ sumHdrs.forEach((lbl, idx) => { r5 += _xlsxCellStr(`${_xlsxCol(sumStartIdx + idx)}5`, lbl, 7); });
+ s1Rows.push(`<row r="5" ht="${hdrHeight}" customHeight="1">${r5}</row>`);
+
+ // Employee rows
+ teamEmps.forEach((e, eIdx) => {
+   const r = empStartRow + eIdx;
+   const roleTxt = trText(e.role || '');
+   const roleLines = _xlsxEstimateLines(roleTxt, s1Widths[1]);
+   const rH = Math.max(26, roleLines * 14 + 8);
+   let rc = _xlsxCellStr(`A${r}`, e.name, 8) + _xlsxCellStr(`B${r}`, roleTxt, 9);
+   const cnt = [0, 0, 0, 0, 0];
+   cols.forEach((proc, cIdx) => {
+     const lv = getLvl(e.id, proc);
+     cnt[lv]++;
+     const sId = 10 + lv; // 10..14
+     rc += _xlsxCellNum(`${_xlsxCol(firstProcIdx + cIdx)}${r}`, lv, sId);
+   });
+   const rangeRef = `${firstProcCol}${r}:${lastProcCol}${r}`;
+   rc += _xlsxCellFNum(`${_xlsxCol(sumStartIdx)}${r}`, `COUNTIF(${rangeRef},3)`, cnt[3], 15);
+   rc += _xlsxCellFNum(`${_xlsxCol(sumStartIdx + 1)}${r}`, `COUNTIF(${rangeRef},2)`, cnt[2], 15);
+   rc += _xlsxCellFNum(`${_xlsxCol(sumStartIdx + 2)}${r}`, `COUNTIF(${rangeRef},1)`, cnt[1], 15);
+   rc += _xlsxCellFNum(`${_xlsxCol(sumStartIdx + 3)}${r}`, `COUNTIF(${rangeRef},0)`, cnt[0], 15);
+   s1Rows.push(`<row r="${r}" ht="${rH}" customHeight="1">${rc}</row>`);
+ });
+
+ // Spacer + Summary rows
+ const gapRow = empEndRow + 1;
+ s1Rows.push(`<row r="${gapRow}" ht="9" customHeight="1"/>`);
+
+ const rStrong = gapRow + 1;
+ const rExp = gapRow + 2;
+ const rBas = gapRow + 3;
+ const rNone = gapRow + 4;
+ const rStatus = gapRow + 5;
+
+ let cStrong = _xlsxCellStr(`A${rStrong}`, de ? 'Selbstständig / Experte (Stufe 2-3)' : 'Osoby samodzielne (poziom 2-3)', 19) + _xlsxCellStr(`B${rStrong}`, '', 19);
+ let cExp = _xlsxCellStr(`A${rExp}`, de ? 'Experten (Stufe 3)' : 'Eksperci (poziom 3)', 16) + _xlsxCellStr(`B${rExp}`, '', 16);
+ let cBas = _xlsxCellStr(`A${rBas}`, de ? 'Grundlagen (Stufe 1)' : 'Podstawy (poziom 1)', 16) + _xlsxCellStr(`B${rBas}`, '', 16);
+ let cNone = _xlsxCellStr(`A${rNone}`, de ? `Keine / Entfällt (0 / 4)` : `Brak / Nie dotyczy (0 / 4)`, 16) + _xlsxCellStr(`B${rNone}`, '', 16);
+ let cStat = _xlsxCellStr(`A${rStatus}`, de ? 'Vertretungsstatus (mind. 2 Pers.)' : 'Status zastępstwa (min. 2 os.)', 16) + _xlsxCellStr(`B${rStatus}`, '', 16);
+
+ procStats.forEach((ps, cIdx) => {
+   const colL = _xlsxCol(firstProcIdx + cIdx);
+   const colRng = `${colL}${empStartRow}:${colL}${empEndRow}`;
+   cStrong += _xlsxCellFNum(`${colL}${rStrong}`, `COUNTIF(${colRng},2)+COUNTIF(${colRng},3)`, ps.strong, 18);
+   cExp += _xlsxCellFNum(`${colL}${rExp}`, `COUNTIF(${colRng},3)`, ps.counts[3], 17);
+   cBas += _xlsxCellFNum(`${colL}${rBas}`, `COUNTIF(${colRng},1)`, ps.counts[1], 17);
+   cNone += _xlsxCellFNum(`${colL}${rNone}`, `COUNTIF(${colRng},0)+COUNTIF(${colRng},4)`, ps.counts[0] + ps.counts[4], 17);
+   const stStyle = ps.status === statusOkTxt ? 20 : (ps.status === statusBadTxt ? 21 : 22);
+   cStat += _xlsxCellFStr(`${colL}${rStatus}`, `IF(COUNTIF(${colRng},"<>4")=0,"${naShort}",IF(${colL}${rStrong}>=2,"${statusOkTxt}","${statusBadTxt}"))`, ps.status, stStyle);
+ });
+
+ s1Rows.push(`<row r="${rStrong}" ht="22" customHeight="1">${cStrong}</row>`);
+ s1Rows.push(`<row r="${rExp}" ht="20" customHeight="1">${cExp}</row>`);
+ s1Rows.push(`<row r="${rBas}" ht="20" customHeight="1">${cBas}</row>`);
+ s1Rows.push(`<row r="${rNone}" ht="20" customHeight="1">${cNone}</row>`);
+ s1Rows.push(`<row r="${rStatus}" ht="24" customHeight="1">${cStat}</row>`);
+
+ // Legend block
+ const legGap = rStatus + 1;
+ s1Rows.push(`<row r="${legGap}" ht="10" customHeight="1"/>`);
+ const legTitleRow = legGap + 1;
+ s1Rows.push(`<row r="${legTitleRow}" ht="20" customHeight="1">${_xlsxCellStr(`A${legTitleRow}`, de ? 'Bewertungsskala (Legende):' : 'Skala ocen (Legenda):', 26)}</row>`);
+
+ const legendDefs = de
+   ? [
+       [0, 'Brak / Keine Kenntnisse'],
+       [1, 'Grundlagen (mit Unterstützung)'],
+       [2, 'Selbstständig (Vertretung möglich)'],
+       [3, 'Experte (kann andere schulen)'],
+       [4, 'Entfällt (nicht relevant für Position)']
+     ]
+   : [
+       [0, 'Brak wiedzy / umiejętności'],
+       [1, 'Podstawy (praca pod nadzorem)'],
+       [2, 'Samodzielny (pełne zastępstwo)'],
+       [3, 'Ekspert (szkoli inne osoby)'],
+       [4, 'Nie dotyczy stanowiska (N/D)']
+     ];
+ legendDefs[0][1] = de ? 'Keine Kenntnisse' : 'Brak wiedzy / umiejętności';
+
+ const legMerges = [];
+ legendDefs.forEach(([lv, desc], i) => {
+   const lr = legTitleRow + 1 + i;
+   const lCell = _xlsxCellNum(`A${lr}`, lv, 10 + lv);
+   const dCell = _xlsxCellStr(`B${lr}`, desc, 23);
+   s1Rows.push(`<row r="${lr}" ht="19" customHeight="1">${lCell}${dCell}</row>`);
+   legMerges.push(`<mergeCell ref="B${lr}:D${lr}"/>`);
+ });
+
+ const lastS1Row = legTitleRow + legendDefs.length;
+ const s1Merges = [
+   `<mergeCell ref="A1:${lastColS1}1"/>`,
+   `<mergeCell ref="A2:${lastColS1}2"/>`,
+   `<mergeCell ref="A3:${lastColS1}3"/>`,
+   `<mergeCell ref="A${rStrong}:B${rStrong}"/>`,
+   `<mergeCell ref="A${rExp}:B${rExp}"/>`,
+   `<mergeCell ref="A${rBas}:B${rBas}"/>`,
+   `<mergeCell ref="A${rNone}:B${rNone}"/>`,
+   `<mergeCell ref="A${rStatus}:B${rStatus}"/>`,
+   ...legMerges
+ ];
+
+ const s1ColsXml = s1Widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('');
+ const skillSqref = `${firstProcCol}${empStartRow}:${lastProcCol}${empEndRow}`;
+ const statusSqref = `${firstProcCol}${rStatus}:${lastProcCol}${rStatus}`;
+
+ const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+  <dimension ref="A1:${lastColS1}${lastS1Row}"/>
+  <sheetViews>
+    <sheetView workbookViewId="0" showGridLines="1">
+      <pane xSplit="2" ySplit="5" topLeftCell="C6" activePane="bottomRight" state="frozen"/>
+      <selection pane="bottomRight" activeCell="A1" sqref="A1"/>
+    </sheetView>
+  </sheetViews>
+  <sheetFormatPr defaultRowHeight="20"/>
+  <cols>${s1ColsXml}</cols>
+  <sheetData>${s1Rows.join('')}</sheetData>
+  <autoFilter ref="A5:${lastColS1}${empEndRow}"/>
+  <mergeCells count="${s1Merges.length}">${s1Merges.join('')}</mergeCells>
+  <conditionalFormatting sqref="${skillSqref}">
+    <cfRule type="cellIs" dxfId="0" priority="1" operator="equal"><formula>0</formula></cfRule>
+    <cfRule type="cellIs" dxfId="1" priority="2" operator="equal"><formula>1</formula></cfRule>
+    <cfRule type="cellIs" dxfId="2" priority="3" operator="equal"><formula>2</formula></cfRule>
+    <cfRule type="cellIs" dxfId="3" priority="4" operator="equal"><formula>3</formula></cfRule>
+    <cfRule type="cellIs" dxfId="4" priority="5" operator="equal"><formula>4</formula></cfRule>
+  </conditionalFormatting>
+  <conditionalFormatting sqref="${statusSqref}">
+    <cfRule type="cellIs" dxfId="5" priority="6" operator="equal"><formula>"${statusOkTxt}"</formula></cfRule>
+    <cfRule type="cellIs" dxfId="6" priority="7" operator="equal"><formula>"${statusBadTxt}"</formula></cfRule>
+  </conditionalFormatting>
+  <pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>
+  <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`;
+
+ // ---------- SHEET 2: PODSUMOWANIE / WĄSKIE GARDŁA ----------
+ const s1RefName = `'${s1Name.replace(/'/g, "''")}'`;
+ const s2Widths = [6, 38, 10, 12, 14, 11, 10, 16, 16, 46];
+ const s2Hdrs = de
+   ? ['Nr.', 'Prozess / Kompetenz', 'Keine (0)', 'Grundl. (1)', 'Selbstst. (2)', 'Experte (3)', 'N/A (4)', 'Kompetent (2-3)', 'Status', 'Kompetente Personen (Stufe 2-3)']
+   : ['Lp.', 'Proces / Kompetencja', 'Brak (0)', 'Podstawy (1)', 'Samodzielny (2)', 'Ekspert (3)', 'N/D (4)', 'Samodzielni (2-3)', 'Status', 'Osoby samodzielne i eksperci (poziom 2-3)'];
+
+ const s2Rows = [];
+ s2Rows.push(`<row r="1" ht="28" customHeight="1">${_xlsxCellStr('A1', de ? 'Zusammenfassung Prozesse & Engpässe' : 'Podsumowanie procesów i wąskie gardła', 1)}</row>`);
+ s2Rows.push(`<row r="2" ht="20" customHeight="1">${_xlsxCellStr('A2', subTxt, 2)}</row>`);
+ s2Rows.push(`<row r="3" ht="8" customHeight="1"/>`);
+ let s2h = '';
+ s2Hdrs.forEach((h, i) => { s2h += _xlsxCellStr(`${_xlsxCol(i)}4`, h, i === 1 || i === 9 ? 5 : 6); });
+ s2Rows.push(`<row r="4" ht="34" customHeight="1">${s2h}</row>`);
+
+ procStats.forEach((ps, idx) => {
+   const r = 5 + idx;
+   const srcCol = _xlsxCol(firstProcIdx + idx);
+   const srcRng = `${s1RefName}!${srcCol}${empStartRow}:${srcCol}${empEndRow}`;
+   const peopleTxt = ps.competentNames.length ? ps.competentNames.join(', ') : '—';
+   const lines = Math.max(_xlsxEstimateLines(ps.label, s2Widths[1]), _xlsxEstimateLines(peopleTxt, s2Widths[9]));
+   const rH = Math.max(22, lines * 14 + 6);
+   const stStyle = ps.status === statusOkTxt ? 20 : (ps.status === statusBadTxt ? 21 : 22);
+   const rowXml =
+     _xlsxCellNum(`A${r}`, idx + 1, 25) +
+     _xlsxCellStr(`B${r}`, ps.label, 8) +
+     _xlsxCellFNum(`C${r}`, `COUNTIF(${srcRng},0)`, ps.counts[0], 25) +
+     _xlsxCellFNum(`D${r}`, `COUNTIF(${srcRng},1)`, ps.counts[1], 25) +
+     _xlsxCellFNum(`E${r}`, `COUNTIF(${srcRng},2)`, ps.counts[2], 25) +
+     _xlsxCellFNum(`F${r}`, `COUNTIF(${srcRng},3)`, ps.counts[3], 25) +
+     _xlsxCellFNum(`G${r}`, `COUNTIF(${srcRng},4)`, ps.counts[4], 25) +
+     _xlsxCellFNum(`H${r}`, `E${r}+F${r}`, ps.strong, 15) +
+     _xlsxCellFStr(`I${r}`, `IF(COUNTIF(${srcRng},"<>4")=0,"${naShort}",IF(H${r}>=2,"${statusOkTxt}","${statusBadTxt}"))`, ps.status, stStyle) +
+     _xlsxCellStr(`J${r}`, peopleTxt, 24);
+   s2Rows.push(`<row r="${r}" ht="${rH}" customHeight="1">${rowXml}</row>`);
+ });
+
+ const s2LastRow = 4 + procStats.length;
+ const s2ColsXml = s2Widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('');
+ const sheet2Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+  <dimension ref="A1:J${s2LastRow}"/>
+  <sheetViews>
+    <sheetView workbookViewId="0" showGridLines="1">
+      <pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/>
+      <selection pane="bottomLeft" activeCell="A1" sqref="A1"/>
+    </sheetView>
+  </sheetViews>
+  <sheetFormatPr defaultRowHeight="20"/>
+  <cols>${s2ColsXml}</cols>
+  <sheetData>${s2Rows.join('')}</sheetData>
+  <autoFilter ref="A4:J${s2LastRow}"/>
+  <mergeCells count="2">
+    <mergeCell ref="A1:J1"/>
+    <mergeCell ref="A2:J2"/>
+  </mergeCells>
+  <conditionalFormatting sqref="I5:I${s2LastRow}">
+    <cfRule type="cellIs" dxfId="5" priority="1" operator="equal"><formula>"${statusOkTxt}"</formula></cfRule>
+    <cfRule type="cellIs" dxfId="6" priority="2" operator="equal"><formula>"${statusBadTxt}"</formula></cfRule>
+  </conditionalFormatting>
+  <pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>
+  <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`;
+
+ const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+ const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+ const wbXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="${_xlsxEsc(s1Name)}" sheetId="1" r:id="rId1"/>
+    <sheet name="${_xlsxEsc(s2Name)}" sheetId="2" r:id="rId2"/>
+  </sheets>
+  <calcPr calcId="191029" fullCalcOnLoad="1"/>
+</workbook>`;
+
+ const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+ const blob = _xlsxBuildZip([
+   { name: '[Content_Types].xml', data: contentTypesXml },
+   { name: '_rels/.rels', data: rootRelsXml },
+   { name: 'xl/workbook.xml', data: wbXml },
+   { name: 'xl/_rels/workbook.xml.rels', data: wbRelsXml },
+   { name: 'xl/styles.xml', data: stylesXml },
+   { name: 'xl/worksheets/sheet1.xml', data: sheet1Xml },
+   { name: 'xl/worksheets/sheet2.xml', data: sheet2Xml }
+ ]);
+
+ const fileName = de
+   ? `Kompetenzmatrix_Team_${todayISO(0)}.xlsx`
+   : `Matryca_Kompetencji_Zespol_${todayISO(0)}.xlsx`;
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement('a');
+ a.href = url;
+ a.download = fileName;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(() => URL.revokeObjectURL(url), 1500);
+ showToast(L('Wyeksportowano Matrycę Kompetencji do Excela (.xlsx)', 'Kompetenzmatrix nach Excel (.xlsx) exportiert'));
 }
 
 function exportDutiesCSV() {
@@ -8387,7 +9204,7 @@ function getPrintDocMeta() {
      docTitle = `${L('Kokpit KPI Działu Logistyki', 'KPI-Cockpit der Logistikabteilung')} - ${trText(state.kpi.month)}`;
    } else if (st === 'skills') {
      if (state.skillViewMode === 'individual') {
-       const teamEmps = state.employees.filter(e => !e.name.includes('Szuchmilski'));
+       const teamEmps = getOrderedTeamEmployees();
        const selEmp = teamEmps.find(e => e.id === state.skillSelectedEmpId) || teamEmps[0];
        const archives = (selEmp && state.reviewArchives && state.reviewArchives[selEmp.id]) || [];
        const activeArch = state.activeArchiveId ? archives.find(a => a.id === state.activeArchiveId) : null;
